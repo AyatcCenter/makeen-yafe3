@@ -147,16 +147,19 @@ function renderQuestion(){
  });
 }
 function chooseAnswer(index){
- if(answered)return;answered=true;const item=questions[activeLesson][questionIndex];const buttons=[...area.querySelectorAll('.answer')];
- buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
- if(index===item.a){score++;feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';}
- else{feedback.textContent='حاول مرة أخرى، وراجع صفحة '+item.p+' من الكتاب، ثم أجب مجددًا.';buttons.forEach(b=>b.disabled=false);buttons.forEach((b,i)=>b.addEventListener('click',()=>retryAnswer(i),{once:true}));}
+ if(answered)return;
+ const item=questions[activeLesson][questionIndex];
+ const buttons=[...area.querySelectorAll('.answer')];
+ if(index!==item.a){
+  buttons[index].classList.add('wrong');
+  feedback.textContent='ليست هذه الإجابة الصحيحة، حاول مرة أخرى دون استعجال.';
+  feedback.classList.add('show');
+  return;
+ }
+ answered=true;score++;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add('correct');});
+ feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';
  feedback.classList.add('show');nextBtn.hidden=false;
-}
-function retryAnswer(index){
- if(index===questions[activeLesson][questionIndex].a){score++;feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';}
- else{feedback.textContent='راجع صفحة '+questions[activeLesson][questionIndex].p+' من الكتاب، ثم حاول مرة أخرى.';return;}
- const buttons=[...area.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add('correct');});
 }
 nextBtn.addEventListener('click',()=>{
  if(!answered)return;
