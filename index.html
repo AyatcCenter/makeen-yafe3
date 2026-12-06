@@ -158,6 +158,7 @@ function updateProgress(){
 drawLessons();updateProgress();
 const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('quizNext'),resultBox=document.getElementById('quizResult'),timerEl=document.getElementById('quizTimer');
 let activeLesson=0,questionIndex=0,answered=false,quizStart=0,questionStart=0,timerInterval=null,elapsed=0,earned=0,correctCount=0,lastPrize='';
+let nextCorrectPosition=Math.floor(Math.random()*3),optionOrder=[];
 const getTotalPoints=()=>Number(localStorage.getItem('makeen_yafe3_points')||0);
 function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
@@ -173,19 +174,23 @@ function openQuiz(i){
 }
 function renderQuestion(){
  const item=questions[activeLesson][questionIndex];answered=false;questionStart=Date.now();
+ const correctPosition=nextCorrectPosition;nextCorrectPosition=(nextCorrectPosition+1)%3;
+ const distractors=item.o.map((_,i)=>i).filter(i=>i!==item.a);
+ for(let i=distractors.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[distractors[i],distractors[j]]=[distractors[j],distractors[i]];}
+ optionOrder=[];let distractorIndex=0;for(let i=0;i<item.o.length;i++)optionOrder.push(i===correctPosition?item.a:distractors[distractorIndex++]);
  document.getElementById('quizMeta').textContent='السؤال '+(questionIndex+1)+' من 10 · صفحة '+item.p+' من الكتاب';
  feedback.className='feedback';feedback.textContent='';nextBtn.hidden=true;
  nextBtn.textContent=questionIndex===9?'انهاء الاختبار':'التالي ←';
  area.innerHTML='';
  const title=document.createElement('div');title.className='question';title.textContent=item.q;area.appendChild(title);
- item.o.forEach((option,index)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;b.addEventListener('click',()=>chooseAnswer(index));area.appendChild(b);});
+ optionOrder.forEach((originalIndex,displayIndex)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=item.o[originalIndex];b.addEventListener('click',()=>chooseAnswer(displayIndex));area.appendChild(b);});
 }
 function chooseAnswer(index){
  if(answered)return;
  answered=true;
- const item=questions[activeLesson][questionIndex],buttons=[...area.querySelectorAll('.answer')];
- buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');});
- if(index!==item.a){
+ const item=questions[activeLesson][questionIndex],buttons=[...area.querySelectorAll('.answer')],correctDisplayIndex=optionOrder.indexOf(item.a);
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===correctDisplayIndex)b.classList.add('correct');});
+ if(index!==correctDisplayIndex){
   buttons[index].classList.add('wrong');
   feedback.textContent='إجابة غير صحيحة. راجع صفحة '+item.p+' من الكتاب. وضحنا لك الإجابة الصحيحة، وانتقل الآن للسؤال التالي.';
  }else{
