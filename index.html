@@ -59,6 +59,14 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 .feedback{padding:12px 14px;border-radius:12px;background:#f1f6fa;margin:14px 0;line-height:1.8;display:none}.feedback.show{display:block}
 .quiz-next{background:var(--blue);color:#fff;width:100%;margin-top:8px}.lesson.active{border-color:#9bc2df;cursor:pointer;box-shadow:0 5px 15px #2b699e12}.lesson.active .lesson-name{color:var(--navy)}.lesson.active .lock{background:#e6f3eb;color:#28734a}
 
+
+.timer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef6fb;border:1px solid #d8e8f4;border-radius:12px;padding:10px 13px;margin:0 0 14px;color:var(--navy);font-weight:700}
+.timer-bar strong{font-variant-numeric:tabular-nums;font-size:18px}
+.result-box{display:none;margin-top:16px;padding:18px;border:1px solid #cfe3d5;border-radius:18px;background:linear-gradient(135deg,#f2fbf5,#fff);line-height:1.9}
+.result-box.show{display:block}.result-box h3{margin:0 0 8px;color:#226944}
+.prize-card{margin-top:12px;padding:14px;border-radius:14px;background:#fff7e5;border:1px dashed #d6ae55;text-align:center;color:#765314;font-weight:700}
+.reward-list{max-height:65vh;overflow:auto;padding:0 4px}.reward-group{margin:14px 0}.reward-group h3{color:var(--navy);font-size:16px}.reward-item{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.7}.reward-item strong{color:var(--blue);margin-left:6px}
+
 </style>
 </head>
 <body>
@@ -105,26 +113,38 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
  <div class="quiz-card">
   <div class="quiz-top"><h2 id="quizTitle">اختبار الدرس</h2><button class="quiz-close" id="quizClose" type="button">إغلاق ✕</button></div>
   <div class="quiz-meta" id="quizMeta"></div>
+  <div class="timer-bar"><span>⏱️ الوقت المستغرق</span><strong id="quizTimer">00:00</strong></div>
   <div id="questionArea"></div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
   <button class="quiz-next" id="quizNext" type="button" hidden>السؤال التالي</button>
+  <div class="result-box" id="quizResult" aria-live="polite"></div>
  </div>
+</div>
+<div class="quiz-modal" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+ <div class="quiz-card"><div class="quiz-top"><h2 id="rewardTitle">قائمة المكافآت 🎁</h2><button class="quiz-close" id="rewardClose" type="button">إغلاق ✕</button></div><div class="reward-list" id="rewardList"></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const lessons = [{"no":18,"title":"اسم الله الرقيب","page":"56–61"},{"no":19,"title":"بيعتا العقبة","page":"195–204"},{"no":20,"title":"اسم الله القريب والمجيب","page":"62–70"},{"no":21,"title":"الهجرة للمدينة","page":"205–214"},{"no":22,"title":"اسم الله العفو الغفور التواب","page":"71–75"}];
 const questions = [[{"q":"ما معنى اسم الله الرقيب كما ورد في المقرر؟","o":["الحفيظ الذي لا يغيب عنه شيء","الذي يرزق جميع الخلق","الذي خلق السماوات فقط"],"a":0,"p":56},{"q":"كم مرة ورد اسم الله الرقيب في القرآن الكريم بحسب المقرر؟","o":["مرة واحدة","ثلاث مرات","سبع مرات"],"a":1,"p":56},{"q":"هل ورد اسم الله الرقيب في السنة النبوية الصحيحة بحسب النص؟","o":["نعم، في أحاديث كثيرة","لم يرد في السنة النبوية","ورد مرة واحدة"],"a":1,"p":56},{"q":"ماذا يقتضي إيمان المسلم باسم الله الرقيب؟","o":["استشعار اطلاع الله على الظاهر والباطن","الاكتفاء بمعرفة الاسم دون أثر","مراقبة الناس فقط"],"a":0,"p":58}],[{"q":"من الصحابي الذي روى نص بيعة العقبة الأولى في المقرر؟","o":["جابر بن عبد الله رضي الله عنه","أبو هريرة رضي الله عنه","عبد الله بن عمر رضي الله عنه"],"a":0,"p":197},{"q":"ما أبرز ما دعا إليه النبي ﷺ في بيعة العقبة الأولى؟","o":["التوحيد وترك الشرك والمعاصي","الهجرة إلى الحبشة","فرض الصيام"],"a":0,"p":197},{"q":"كم كان عدد الرجال الذين حضروا بيعة العقبة الأولى؟","o":["ستة رجال","اثنا عشر رجلا","سبعون رجلا"],"a":0,"p":196},{"q":"ما الأثر الذي ترتب على إسلام رجال بيعة العقبة الأولى؟","o":["انتشار الإسلام في المدينة","انتهاء الدعوة في مكة","الهجرة إلى الشام"],"a":0,"p":196}],[{"q":"ما نوعا قرب الله تعالى المذكوران في المقرر؟","o":["قرب عام وقرب خاص","قرب مكاني وقرب زماني","قرب ظاهر وقرب خفي"],"a":0,"p":59},{"q":"بماذا يكون القرب العام من كل أحد؟","o":["بعلمه وإحاطته ومراقبته","بالنسب والقرابة","بالمكان وحده"],"a":0,"p":59},{"q":"بماذا يختص القرب الخاص؟","o":["بعباده الداعين والعابدين","بجميع المخلوقات على وجه واحد","بالملائكة فقط"],"a":0,"p":59},{"q":"ما الآثار المذكورة للقرب الخاص؟","o":["إجابة الدعاء والتأييد والإثابة","زيادة المال فقط","عدم الابتلاء"],"a":0,"p":60}],[{"q":"إلى أين كانت هجرة النبي ﷺ؟","o":["إلى المدينة","إلى الطائف","إلى الحبشة"],"a":0,"p":205},{"q":"من صاحب النبي ﷺ في الهجرة؟","o":["أبو بكر الصديق رضي الله عنه","عمر بن الخطاب رضي الله عنه","عثمان بن عفان رضي الله عنه"],"a":0,"p":206},{"q":"في أي غار اختبأ النبي ﷺ وصاحبه أثناء الهجرة؟","o":["غار حراء","غار ثور","غار أحد"],"a":1,"p":206},{"q":"كم يوما مكث النبي ﷺ وأبو بكر في غار ثور بحسب المقرر؟","o":["يوما واحدا","ثلاثة أيام","سبعة أيام"],"a":1,"p":207}],[{"q":"ما أسماء الله تعالى الواردة في عنوان هذا الدرس؟","o":["العفو والغفور والتواب","الرقيب والقريب والمجيب","السميع والبصير والعليم"],"a":0,"p":71},{"q":"أي اسم من أسماء الله في عنوان الدرس يدل على قبول توبة عباده؟","o":["التواب","الرقيب","القريب"],"a":0,"p":71},{"q":"ما الموضوع الذي يجمع أسماء الله الثلاثة في هذا الدرس؟","o":["العفو والمغفرة والتوبة","الرزق والخلق","العلم والسمع والبصر"],"a":0,"p":71}]];
-
-const path = document.getElementById('lessonPath');
-const passed = new Set(JSON.parse(localStorage.getItem('makeen_yafe3_passed') || '[]'));
-lessons.forEach((lesson, index) => {
-  const card = document.createElement('article');
-  card.className = 'lesson' + (index < 5 ? ' active' : '');
-  card.innerHTML = `<div class="num">${index+1}</div><div class="lesson-name"></div><span class="lock">${index < 5 ? 'ابدأ الاختبار ←' : '🔒 مغلق'}</span>`;
-  card.querySelector('.lesson-name').textContent = `${lesson.no}. ${lesson.title}`;
-  if(index < 5) card.addEventListener('click',()=>openQuiz(index));
-  if(passed.has(lesson.no)) card.querySelector('.lock').textContent='✓ اجتزت الدرس';
-  path.appendChild(card);
+const prizes = [
+["جوائز من ماما",["شيكولاتة من ماما","ساندوتش تحبه من ماما","قطعة كيك من ماما","آيس كريم من ماما","فشار مخصوص من ماما","ماما تحكي لك حكاية"]],
+["جوائز من بابا",["10 جنيه من بابا","آيس كريم من بابا","حاجة حلوة من السوبر ماركت من بابا","بابا يلعب معك 15 دقيقة","مشوار ربع ساعة مع بابا","بابا يقول لك 3 حاجات حلوة بيحبها فيك"]],
+["طلبات وأعمال من الطالب",["قوم احضن ماما وقول لها كلمة حلوة","بكرة طلبات البيت عليك، ساعد ماما في اللي تحتاجه","اختار مكان قعدة العيلة","حضّر مفاجأة صغيرة لبابا أو ماما","ساعد أخوك أو أختك في حاجة محتاجينها","رتّب مكانك بنفسك وخلي ماما تشوف إنجازك","اعمل مشروب تحبه وشاركه مع حد من البيت","اختار لعبة تلعبها مع إخواتك","اسأل بابا أو ماما: أقدر أساعدكم في إيه النهارده؟"]],
+["جوايز ولفتات لطيفة",["نصف ساعة زيادة في نشاطك المفضل بموافقة الأهل.","اختار إفطار بكرة.","اختار الحلوى في المشوار القادم.","دعوة حلوة من ماما.","حضن من ماما وبابا.","شهادة بطل مكين.","مكالمة مع شخص تحبه.","بابا يحكي لك موقفًا مضحكًا أو يحكيلك حكاية."]]
+];
+const path=document.getElementById('lessonPath');
+const passed=new Set(JSON.parse(localStorage.getItem('makeen_yafe3_passed')||'[]'));
+const nameInput=document.getElementById('studentName');
+nameInput.value=localStorage.getItem('makeen_yafe3_student_name')||'';
+nameInput.addEventListener('input',()=>localStorage.setItem('makeen_yafe3_student_name',nameInput.value.trim()));
+lessons.forEach((lesson,index)=>{
+ const card=document.createElement('article');card.className='lesson'+(index<5?' active':'');
+ card.innerHTML='<div class="num">'+(index+1)+'</div><div class="lesson-name"></div><span class="lock">'+(index<5?'ابدأ الاختبار ←':'🔒 مغلق')+'</span>';
+ card.querySelector('.lesson-name').textContent=lesson.title;
+ if(index<5)card.addEventListener('click',()=>openQuiz(index));
+ if(passed.has(lesson.no))card.querySelector('.lock').textContent='✓ اجتزت الدرس';
+ path.appendChild(card);
 });
 function updateProgress(){
  const done=lessons.filter(x=>passed.has(x.no)).length;
@@ -132,60 +152,85 @@ function updateProgress(){
  document.querySelector('.track span').style.width=(done/5*100)+'%';
 }
 updateProgress();
-const modal=document.getElementById('quizModal'), area=document.getElementById('questionArea'), feedback=document.getElementById('feedback'), nextBtn=document.getElementById('quizNext');
-let activeLesson=0, questionIndex=0, score=0, answered=false;
-function openQuiz(i){activeLesson=i;questionIndex=0;score=0;modal.classList.add('open');document.getElementById('quizTitle').textContent=lessons[i].title;renderQuestion();}
+const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('quizNext');
+const resultBox=document.getElementById('quizResult'),timerEl=document.getElementById('quizTimer');
+let activeLesson=0,questionIndex=0,answered=false,quizStart=0,questionStart=0,timerInterval=null,elapsed=0,earned=0,correctCount=0,questionPoints=0,lastPrize='';
+const getTotalPoints=()=>Number(localStorage.getItem('makeen_yafe3_points')||0);
+function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
+function openQuiz(i){
+ if(!nameInput.value.trim()){showToast('اكتب اسم الطالب أولا لفتح الاختبار.');nameInput.focus();return;}
+ activeLesson=i;questionIndex=0;answered=false;earned=0;correctCount=0;elapsed=0;quizStart=Date.now();
+ resultBox.className='result-box';resultBox.innerHTML='';modal.classList.add('open');
+ document.getElementById('quizTitle').textContent=lessons[i].title;
+ stopTimer();timerInterval=setInterval(()=>{elapsed=Math.floor((Date.now()-quizStart)/1000);timerEl.textContent=formatTime(elapsed);},500);
+ renderQuestion();
+}
 function renderQuestion(){
- const list=questions[activeLesson], item=list[questionIndex];answered=false;
+ const list=questions[activeLesson],item=list[questionIndex];answered=false;questionStart=Date.now();
  document.getElementById('quizMeta').textContent='السؤال '+(questionIndex+1)+' من '+list.length+' · راجع صفحة '+item.p+' من الكتاب عند الحاجة';
  feedback.className='feedback';feedback.textContent='';nextBtn.hidden=true;nextBtn.textContent=questionIndex===list.length-1?'انهاء الاختبار':'السؤال التالي';
  area.innerHTML='';
  const title=document.createElement('div');title.className='question';title.textContent=item.q;area.appendChild(title);
- item.o.forEach((option,index)=>{
-  const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;
-  b.addEventListener('click',()=>chooseAnswer(index));area.appendChild(b);
- });
+ item.o.forEach((option,index)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;b.addEventListener('click',()=>chooseAnswer(index));area.appendChild(b);});
 }
 function chooseAnswer(index){
  if(answered)return;
- const item=questions[activeLesson][questionIndex];
- const buttons=[...area.querySelectorAll('.answer')];
+ const item=questions[activeLesson][questionIndex],buttons=[...area.querySelectorAll('.answer')];
+ buttons.forEach(b=>b.classList.remove('wrong'));
  if(index!==item.a){
   buttons[index].classList.add('wrong');
-  feedback.textContent='ليست هذه الإجابة الصحيحة، حاول مرة أخرى دون استعجال.';
-  feedback.classList.add('show');
-  return;
+  feedback.textContent='إجابة غير صحيحة. حاول مرة أخرى، ولن ننتقل للسؤال التالي قبل اختيار الإجابة الصحيحة. راجع الدرس في صفحة '+item.p+' من الكتاب.';
+  feedback.classList.add('show');return;
  }
- answered=true;score++;
+ answered=true;correctCount++;
+ const seconds=Math.floor((Date.now()-questionStart)/1000);
+ const bonus=seconds<=10?5:seconds<=20?3:seconds<=30?1:0;
+ questionPoints+=10+bonus;earned+=10+bonus;
  buttons.forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add('correct');});
- feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';
- feedback.classList.add('show');nextBtn.hidden=false;
+ feedback.textContent='أحسنت! إجابة صحيحة ⭐ حصلت على 10 نقاط'+(bonus?' + '+bonus+' نقاط سرعة.':'، وحاولت بسرعة ممتازة!');feedback.classList.add('show');nextBtn.hidden=false;
 }
+function showResult(){
+ stopTimer();passed.add(lessons[activeLesson].no);localStorage.setItem('makeen_yafe3_passed',JSON.stringify([...passed]));
+ const total=getTotalPoints()+earned;localStorage.setItem('makeen_yafe3_points',String(total));
+ const prizeIndex=Math.floor(Math.random()*29);let all=prizes.flatMap(g=>g[1]);lastPrize=all[prizeIndex];
+ localStorage.setItem('makeen_yafe3_last_prize',lastPrize);
+ updateProgress();path.children[activeLesson].querySelector('.lock').textContent='✓ اجتزت الدرس';
+ area.innerHTML='';feedback.className='feedback';feedback.textContent='';
+ nextBtn.hidden=true;
+ resultBox.innerHTML='<h3>🎉 مبروك! اجتزت الاختبار</h3>'+
+ '<div>الطالب: <strong>'+escapeHtml(nameInput.value.trim())+'</strong></div>'+
+ '<div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div>'+
+ '<div>الإجابات الصحيحة: <strong>'+correctCount+' من '+questions[activeLesson].length+'</strong></div>'+
+ '<div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div>'+
+ '<div>نقاط الاختبار: <strong>'+earned+' نقطة</strong> (تشمل نقاط السرعة)</div>'+
+ '<div>مجموع نقاطك: <strong>'+total+' نقطة</strong></div>'+
+ '<div>الاختبارات المجتازة: <strong>'+passed.size+'</strong> · المحطات المكتملة: <strong>'+passed.size+' من '+lessons.length+'</strong></div>'+
+ '<div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div>';
+ resultBox.className='result-box show';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 nextBtn.addEventListener('click',()=>{
  if(!answered)return;
  if(questionIndex<questions[activeLesson].length-1){questionIndex++;renderQuestion();return;}
- if(score===questions[activeLesson].length){passed.add(lessons[activeLesson].no);localStorage.setItem('makeen_yafe3_passed',JSON.stringify([...passed]));updateProgress();[...path.children][activeLesson].querySelector('.lock').textContent='✓ اجتزت الدرس';feedback.textContent='بارك الله فيك! اتممت اختبار هذا الدرس بنجاح.';nextBtn.hidden=true;}
- else{feedback.textContent='حصلت على '+score+' من '+questions[activeLesson].length+'. اعد المحاولة حتى تتقن الدرس.';nextBtn.textContent='إعادة الاختبار';nextBtn.onclick=()=>{nextBtn.onclick=null;openQuiz(activeLesson);};}
+ showResult();
 });
-document.getElementById('quizClose').addEventListener('click',()=>modal.classList.remove('open'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
-const nameInput = document.getElementById('studentName');
-nameInput.value = localStorage.getItem('makeen_yafe3_student_name') || '';
-nameInput.addEventListener('input', () => localStorage.setItem('makeen_yafe3_student_name', nameInput.value.trim()));
-const toast = document.getElementById('toast');
-let toastTimer;
-function showToast(message) {
-  toast.textContent = message; toast.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>toast.classList.remove('show'),3000);
-}
-document.getElementById('rewardBtn').addEventListener('click', () => {
-  showToast('ستظهر المكافآت بعد إضافة أسئلة الاختبارات وقائمة المكافآت.');
+document.getElementById('quizClose').addEventListener('click',()=>{stopTimer();modal.classList.remove('open');});
+modal.addEventListener('click',e=>{if(e.target===modal){stopTimer();modal.classList.remove('open');}});
+const rewardModal=document.getElementById('rewardModal');
+document.getElementById('rewardBtn').addEventListener('click',()=>{
+ document.getElementById('rewardList').innerHTML=prizes.map(group=>'<section class="reward-group"><h3>'+group[0]+'</h3>'+group[1].map((p,i)=>'<div class="reward-item"><strong>•</strong>'+escapeHtml(p)+'</div>').join('')+'</section>').join('');
+ rewardModal.classList.add('open');
 });
-document.getElementById('shareBtn').addEventListener('click', () => {
-  const student = nameInput.value.trim();
-  if (!student) { showToast('اكتب اسم الطالب أولًا.'); nameInput.focus(); return; }
-  const message = `أشارككم تقدمي في رواق مكين - يافع واحد 🌟\nاسم الطالب: ${student}\nالمسار قيد التجهيز، ولم يبدأ اجتياز الاختبارات بعد.`;
-  window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(message), '_blank', 'noopener');
+document.getElementById('rewardClose').addEventListener('click',()=>rewardModal.classList.remove('open'));
+rewardModal.addEventListener('click',e=>{if(e.target===rewardModal)rewardModal.classList.remove('open');});
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);}
+document.getElementById('shareBtn').addEventListener('click',()=>{
+ const student=nameInput.value.trim();if(!student){showToast('اكتب اسم الطالب أولا.');nameInput.focus();return;}
+ const total=getTotalPoints(),done=passed.size,prize=localStorage.getItem('makeen_yafe3_last_prize')||'لم يحصل على مكافأة بعد';
+ const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+student+'\nالاختبارات المجتازة: '+done+'\nمجموع النقاط: '+total+'\nآخر مكافأة: '+prize;
+ window.open('https://t.me/share/url?url=&text='+encodeURIComponent(message),'_blank','noopener');
 });
 </script>
 </body>
