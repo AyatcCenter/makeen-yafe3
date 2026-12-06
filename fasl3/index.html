@@ -194,7 +194,9 @@ function drawLessons(){
   card.querySelector('.lesson-name').textContent=lesson.title;
   card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
   card.disabled=!unlocked(i);
-  if(unlocked(i))card.addEventListener('click',function(ev){ev.preventDefault();openQuiz(i);});
+  if(unlocked(i)){
+   card.onclick=function(ev){ev.preventDefault();ev.stopPropagation();try{openQuiz(i);}catch(err){console.error('Quiz launch error:',err);const m=document.getElementById('quizModal');m.classList.add('open');document.getElementById('quizTitle').textContent='تعذر تحميل الاختبار';document.getElementById('questionArea').textContent='حدث خطأ أثناء فتح الاختبار. أعيدي تحميل الصفحة، وإذا تكرر أرسلي هذه الرسالة للدعم.';}};
+  }
   path.appendChild(card);
  });
 }
