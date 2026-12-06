@@ -48,6 +48,17 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:650px){.hero{padding:16px;gap:12px}.logo{width:110px;height:95px}.profile-row{grid-template-columns:1fr}.progress-box{min-width:0}.path{grid-template-columns:1fr}.actions{grid-template-columns:1fr}}
 @media(max-width:390px){.hero{align-items:flex-start}.logo{width:88px;height:82px}.subtitle{font-size:14px}}
+
+.quiz-modal{position:fixed;inset:0;background:#102e4a99;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.quiz-modal.open{display:flex}.quiz-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 20px 60px #102e4a40}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.quiz-top h2{margin:0;color:var(--navy);font-size:22px}
+.quiz-close{background:#edf3f8;color:var(--navy);padding:8px 12px}.quiz-meta{color:var(--muted);font-size:13px;margin:8px 0 18px}
+.question{font-size:18px;font-weight:700;line-height:1.8;margin:12px 0}
+.answer{display:block;width:100%;text-align:right;margin:9px 0;background:#f5f8fb;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.answer:disabled{cursor:default;opacity:1}.answer.correct{background:#e7f5ec;border-color:#7dc69a;color:#17633a}.answer.wrong{background:#fff0ed;border-color:#e6a093;color:#9b3829}
+.feedback{padding:12px 14px;border-radius:12px;background:#f1f6fa;margin:14px 0;line-height:1.8;display:none}.feedback.show{display:block}
+.quiz-next{background:var(--blue);color:#fff;width:100%;margin-top:8px}.lesson.active{border-color:#9bc2df;cursor:pointer;box-shadow:0 5px 15px #2b699e12}.lesson.active .lesson-name{color:var(--navy)}.lesson.active .lock{background:#e6f3eb;color:#28734a}
+
 </style>
 </head>
 <body>
@@ -69,14 +80,14 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 <input id="studentName" type="text" placeholder="اكتب اسمك هنا" autocomplete="name" maxlength="60">
 </div>
 <div class="progress-box">
-<div class="progress-head"><span>تقدمك في المسار</span><strong id="progressText">0 من 31</strong></div>
+<div class="progress-head"><span>تقدمك في المسار</span><strong id="progressText">0 من 5</strong></div>
 <div class="track"><span></span></div>
 </div>
 </div>
 </section>
 
 <div class="section-title">
-<h2>محطات المسار</h2><span class="count">31 محطة تعليمية</span>
+<h2>محطات المسار</h2><span class="count">5 دروس مفعلة من أصل 31</span>
 </div>
 <section class="path" id="lessonPath" aria-label="الدروس"></section>
 
@@ -85,21 +96,76 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 <button class="reward" id="rewardBtn" type="button">🎁 المكافأة</button>
 <button class="telegram" id="shareBtn" type="button">شارك على مجموعتك على تليجرام</button>
 </div>
-<p class="note">المحطات مغلقة حاليًا لحين إضافة أسئلة كل درس. ستُفعّل الاختبارات وفتح المحطات والمكافآت بعد تجهيز محتوى المقرر.</p>
+<p class="note">تم تفعيل أول خمسة دروس للاختبار. كل سؤال مرتبط بصفحة من المقرر، ولا تفتح بقية الدروس في هذه المرحلة.</p>
 </section>
 <footer>رواق مكين · يافع واحد</footer>
 </main>
+
+<div class="quiz-modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+ <div class="quiz-card">
+  <div class="quiz-top"><h2 id="quizTitle">اختبار الدرس</h2><button class="quiz-close" id="quizClose" type="button">إغلاق ✕</button></div>
+  <div class="quiz-meta" id="quizMeta"></div>
+  <div id="questionArea"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="quiz-next" id="quizNext" type="button" hidden>السؤال التالي</button>
+ </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const lessons = [{"no": 18, "title": "اسم الله الرقيب"}, {"no": 19, "title": "بيعتا العقبة"}, {"no": 20, "title": "اسم الله القريب المجيب"}, {"no": 21, "title": "الهجرة للمدينة"}, {"no": 22, "title": "اسم الله الغفور التواب"}, {"no": 23, "title": "آداب الضيافة والكرم"}, {"no": 24, "title": "الإيمان بالملائكة عليهم السلام"}, {"no": 25, "title": "توقير الكبير والمعلم"}, {"no": 26, "title": "الإيمان بالكتب السماوية"}, {"no": 27, "title": "خلق التواضع"}, {"no": 28, "title": "الإيمان بالرسل عليهم الصلاة والسلام"}, {"no": 29, "title": "شكر النعم"}, {"no": 30, "title": "التعامل السليم مع المال"}, {"no": 31, "title": "بر الوالدين (1)"}, {"no": 32, "title": "التفكير الإبداعي"}, {"no": 33, "title": "بر الوالدين (2)"}, {"no": 34, "title": "الطلاقة"}, {"no": 35, "title": "بر الوالدين (3)"}, {"no": 36, "title": "المسؤولية 1"}, {"no": 37, "title": "الشهامة"}, {"no": 38, "title": "المسؤولية 2"}, {"no": 39, "title": "الشجاعة"}, {"no": 40, "title": "المسؤولية 3"}, {"no": 41, "title": "القناعة"}, {"no": 42, "title": "المسؤولية 4"}, {"no": 43, "title": "مقاومة التفاهة: الألعاب الإلكترونية (1)"}, {"no": 44, "title": "مقاومة التفاهة: الألعاب الإلكترونية (2)"}, {"no": 45, "title": "مقاومة التفاهة: الألعاب الإلكترونية (3)"}, {"no": 46, "title": "مقاومة التفاهة: الألعاب الإلكترونية (4)"}, {"no": 47, "title": "كيفية اختيار الأصدقاء (1)"}, {"no": 48, "title": "اتخاذ القرار"}];
+const lessons = [{"no":18,"title":"اسم الله الرقيب","page":"56–61"},{"no":19,"title":"بيعتا العقبة","page":"195–204"},{"no":20,"title":"اسم الله القريب والمجيب","page":"62–70"},{"no":21,"title":"الهجرة للمدينة","page":"205–214"},{"no":22,"title":"اسم الله العفو الغفور التواب","page":"71–75"}];
+const questions = [[{"q":"ما معنى اسم الله الرقيب كما ورد في المقرر؟","o":["الحفيظ الذي لا يغيب عنه شيء","الذي يرزق جميع الخلق","الذي خلق السماوات فقط"],"a":0,"p":56},{"q":"كم مرة ورد اسم الله الرقيب في القرآن الكريم بحسب المقرر؟","o":["مرة واحدة","ثلاث مرات","سبع مرات"],"a":1,"p":56},{"q":"هل ورد اسم الله الرقيب في السنة النبوية الصحيحة بحسب النص؟","o":["نعم، في أحاديث كثيرة","لم يرد في السنة النبوية","ورد مرة واحدة"],"a":1,"p":56},{"q":"ماذا يقتضي إيمان المسلم باسم الله الرقيب؟","o":["استشعار اطلاع الله على الظاهر والباطن","الاكتفاء بمعرفة الاسم دون أثر","مراقبة الناس فقط"],"a":0,"p":58}],[{"q":"من الصحابي الذي روى نص بيعة العقبة الأولى في المقرر؟","o":["جابر بن عبد الله رضي الله عنه","أبو هريرة رضي الله عنه","عبد الله بن عمر رضي الله عنه"],"a":0,"p":197},{"q":"ما أبرز ما دعا إليه النبي ﷺ في بيعة العقبة الأولى؟","o":["التوحيد وترك الشرك والمعاصي","الهجرة إلى الحبشة","فرض الصيام"],"a":0,"p":197},{"q":"كم كان عدد الرجال الذين حضروا بيعة العقبة الأولى؟","o":["ستة رجال","اثنا عشر رجلا","سبعون رجلا"],"a":0,"p":196},{"q":"ما الأثر الذي ترتب على إسلام رجال بيعة العقبة الأولى؟","o":["انتشار الإسلام في المدينة","انتهاء الدعوة في مكة","الهجرة إلى الشام"],"a":0,"p":196}],[{"q":"ما نوعا قرب الله تعالى المذكوران في المقرر؟","o":["قرب عام وقرب خاص","قرب مكاني وقرب زماني","قرب ظاهر وقرب خفي"],"a":0,"p":59},{"q":"بماذا يكون القرب العام من كل أحد؟","o":["بعلمه وإحاطته ومراقبته","بالنسب والقرابة","بالمكان وحده"],"a":0,"p":59},{"q":"بماذا يختص القرب الخاص؟","o":["بعباده الداعين والعابدين","بجميع المخلوقات على وجه واحد","بالملائكة فقط"],"a":0,"p":59},{"q":"ما الآثار المذكورة للقرب الخاص؟","o":["إجابة الدعاء والتأييد والإثابة","زيادة المال فقط","عدم الابتلاء"],"a":0,"p":60}],[{"q":"إلى أين كانت هجرة النبي ﷺ؟","o":["إلى المدينة","إلى الطائف","إلى الحبشة"],"a":0,"p":205},{"q":"من صاحب النبي ﷺ في الهجرة؟","o":["أبو بكر الصديق رضي الله عنه","عمر بن الخطاب رضي الله عنه","عثمان بن عفان رضي الله عنه"],"a":0,"p":206},{"q":"في أي غار اختبأ النبي ﷺ وصاحبه أثناء الهجرة؟","o":["غار حراء","غار ثور","غار أحد"],"a":1,"p":206},{"q":"كم يوما مكث النبي ﷺ وأبو بكر في غار ثور بحسب المقرر؟","o":["يوما واحدا","ثلاثة أيام","سبعة أيام"],"a":1,"p":207}],[{"q":"ما أسماء الله تعالى الواردة في عنوان هذا الدرس؟","o":["العفو والغفور والتواب","الرقيب والقريب والمجيب","السميع والبصير والعليم"],"a":0,"p":71},{"q":"أي اسم من أسماء الله في عنوان الدرس يدل على قبول توبة عباده؟","o":["التواب","الرقيب","القريب"],"a":0,"p":71},{"q":"ما الموضوع الذي يجمع أسماء الله الثلاثة في هذا الدرس؟","o":["العفو والمغفرة والتوبة","الرزق والخلق","العلم والسمع والبصر"],"a":0,"p":71}]];
+
 const path = document.getElementById('lessonPath');
+const passed = new Set(JSON.parse(localStorage.getItem('makeen_yafe3_passed') || '[]'));
 lessons.forEach((lesson, index) => {
   const card = document.createElement('article');
-  card.className = 'lesson';
-  card.innerHTML = `<div class="num">${index+1}</div><div class="lesson-name"></div><span class="lock">🔒 مغلق</span>`;
+  card.className = 'lesson' + (index < 5 ? ' active' : '');
+  card.innerHTML = `<div class="num">${index+1}</div><div class="lesson-name"></div><span class="lock">${index < 5 ? 'ابدأ الاختبار ←' : '🔒 مغلق'}</span>`;
   card.querySelector('.lesson-name').textContent = `${lesson.no}. ${lesson.title}`;
+  if(index < 5) card.addEventListener('click',()=>openQuiz(index));
+  if(passed.has(lesson.no)) card.querySelector('.lock').textContent='✓ اجتزت الدرس';
   path.appendChild(card);
 });
+function updateProgress(){
+ const done=lessons.filter(x=>passed.has(x.no)).length;
+ document.getElementById('progressText').textContent=done+' من 5';
+ document.querySelector('.track span').style.width=(done/5*100)+'%';
+}
+updateProgress();
+const modal=document.getElementById('quizModal'), area=document.getElementById('questionArea'), feedback=document.getElementById('feedback'), nextBtn=document.getElementById('quizNext');
+let activeLesson=0, questionIndex=0, score=0, answered=false;
+function openQuiz(i){activeLesson=i;questionIndex=0;score=0;modal.classList.add('open');document.getElementById('quizTitle').textContent=lessons[i].title;renderQuestion();}
+function renderQuestion(){
+ const list=questions[activeLesson], item=list[questionIndex];answered=false;
+ document.getElementById('quizMeta').textContent='السؤال '+(questionIndex+1)+' من '+list.length+' · راجع صفحة '+item.p+' من الكتاب عند الحاجة';
+ feedback.className='feedback';feedback.textContent='';nextBtn.hidden=true;nextBtn.textContent=questionIndex===list.length-1?'انهاء الاختبار':'السؤال التالي';
+ area.innerHTML='';
+ const title=document.createElement('div');title.className='question';title.textContent=item.q;area.appendChild(title);
+ item.o.forEach((option,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;
+  b.addEventListener('click',()=>chooseAnswer(index));area.appendChild(b);
+ });
+}
+function chooseAnswer(index){
+ if(answered)return;answered=true;const item=questions[activeLesson][questionIndex];const buttons=[...area.querySelectorAll('.answer')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
+ if(index===item.a){score++;feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';}
+ else{feedback.textContent='حاول مرة أخرى، وراجع صفحة '+item.p+' من الكتاب، ثم أجب مجددًا.';buttons.forEach(b=>b.disabled=false);buttons.forEach((b,i)=>b.addEventListener('click',()=>retryAnswer(i),{once:true}));}
+ feedback.classList.add('show');nextBtn.hidden=false;
+}
+function retryAnswer(index){
+ if(index===questions[activeLesson][questionIndex].a){score++;feedback.textContent='أحسنت! إجابة صحيحة، بارك الله فيك ⭐';}
+ else{feedback.textContent='راجع صفحة '+questions[activeLesson][questionIndex].p+' من الكتاب، ثم حاول مرة أخرى.';return;}
+ const buttons=[...area.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add('correct');});
+}
+nextBtn.addEventListener('click',()=>{
+ if(!answered)return;
+ if(questionIndex<questions[activeLesson].length-1){questionIndex++;renderQuestion();return;}
+ if(score===questions[activeLesson].length){passed.add(lessons[activeLesson].no);localStorage.setItem('makeen_yafe3_passed',JSON.stringify([...passed]));updateProgress();[...path.children][activeLesson].querySelector('.lock').textContent='✓ اجتزت الدرس';feedback.textContent='بارك الله فيك! اتممت اختبار هذا الدرس بنجاح.';nextBtn.hidden=true;}
+ else{feedback.textContent='حصلت على '+score+' من '+questions[activeLesson].length+'. اعد المحاولة حتى تتقن الدرس.';nextBtn.textContent='إعادة الاختبار';nextBtn.onclick=()=>{nextBtn.onclick=null;openQuiz(activeLesson);};}
+});
+document.getElementById('quizClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
 const nameInput = document.getElementById('studentName');
 nameInput.value = localStorage.getItem('makeen_yafe3_student_name') || '';
 nameInput.addEventListener('input', () => localStorage.setItem('makeen_yafe3_student_name', nameInput.value.trim()));
