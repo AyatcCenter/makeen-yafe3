@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1f4f7a">
-<title>رواق مكين | يافع واحد</title>
+<title>رواق مكين – يافع الفصل الأول</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 <p class="kicker">مسار المسابقات التعليمية</p>
 <h1>رواق مكين</h1>
 <p class="subtitle">مسار التعلم والإنجاز</p>
-<span class="pill">يافع واحد</span>
+<span class="pill">يافع الفصل الأول</span>
 </div>
 </header>
 
@@ -106,7 +106,7 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 </div>
 <p class="note">تم تفعيل أول خمسة دروس للاختبار. كل سؤال مرتبط بصفحة من المقرر، ولا تفتح بقية الدروس في هذه المرحلة.</p>
 </section>
-<footer>رواق مكين · يافع واحد</footer>
+<footer>رواق مكين · يافع الفصل الأول</footer>
 </main>
 
 <div class="quiz-modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
@@ -208,7 +208,7 @@ function showResult(){
  const all=prizes.flatMap(g=>g[1]);lastPrize=all[Math.floor(Math.random()*all.length)];
  localStorage.setItem('makeen_yafe3_last_prize',lastPrize);
  drawLessons();updateProgress();area.innerHTML='';feedback.className='feedback';nextBtn.hidden=true;
- const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
+ const message='إنجازي في رواق مكين - يافع الفصل الأول 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
  resultBox.innerHTML='<h3>🎉 مبروك! انتهيت من الاختبار</h3>'+
  '<div>الطالب: <strong>'+escapeHtml(nameInput.value.trim())+'</strong></div>'+
  '<div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div>'+
