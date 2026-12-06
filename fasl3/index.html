@@ -63,7 +63,7 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 .timer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef6fb;border:1px solid #d8e8f4;border-radius:12px;padding:10px 13px;margin:0 0 14px;color:var(--navy);font-weight:700}
 .timer-bar strong{font-variant-numeric:tabular-nums;font-size:18px}
 .result-box{display:none;margin-top:16px;padding:18px;border:1px solid #cfe3d5;border-radius:18px;background:linear-gradient(135deg,#f2fbf5,#fff);line-height:1.9}
-.result-box.show{display:block}.result-box h3{margin:0 0 8px;color:#226944}.result-share{display:block;width:100%;margin-top:14px;background:var(--blue);color:#fff}.lesson.locked{opacity:.58;cursor:not-allowed}.lesson.unlocked{border-color:#9bc2df;cursor:pointer;box-shadow:0 5px 15px #2b699e12}.lesson.unlocked .lesson-name{color:var(--navy)}.lesson.unlocked .lock{background:#e6f3eb;color:#28734a}
+.result-box.show{display:block}.result-box h3{margin:0 0 8px;color:#226944}.result-share{display:block;width:100%;margin-top:14px;background:var(--blue);color:#fff}.lesson.locked{opacity:.58;cursor:not-allowed}.lesson.unlocked{border-color:#9bc2df;cursor:pointer;box-shadow:0 5px 15px #2b699e12}.lesson.unlocked .lesson-name{color:var(--navy)}.lesson.unlocked .lock{background:#e6f3eb;color:#28734a}.lesson{width:100%;font:inherit;text-align:right;color:inherit}.lesson:disabled{cursor:not-allowed}
 .prize-card{margin-top:12px;padding:14px;border-radius:14px;background:#fff7e5;border:1px dashed #d6ae55;text-align:center;color:#765314;font-weight:700}
 .reward-list{max-height:65vh;overflow:auto;padding:0 4px}.reward-group{margin:14px 0}.reward-group h3{color:var(--navy);font-size:16px}.reward-item{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.7}.reward-item strong{color:var(--blue);margin-left:6px}
 
@@ -188,11 +188,12 @@ function unlocked(i){return i===0||passed.has(lessons[i-1].no);}
 function drawLessons(){
  path.innerHTML='';
  lessons.forEach((lesson,i)=>{
-  const card=document.createElement('article');card.className='lesson '+(unlocked(i)?'unlocked':'locked');
+  const card=document.createElement('button');card.type='button';card.className='lesson '+(unlocked(i)?'unlocked':'locked');
+  card.dataset.lessonIndex=String(i);card.setAttribute('aria-label',(unlocked(i)?'افتح اختبار ':'مغلق، أكمل الدرس السابق: ')+lesson.title);
   card.innerHTML='<div class="num">'+(i+1)+'</div><div class="lesson-name"></div><span class="lock"></span>';
   card.querySelector('.lesson-name').textContent=lesson.title;
   card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
-  if(unlocked(i))card.addEventListener('click',()=>openQuiz(i));
+  card.disabled=!unlocked(i);
   path.appendChild(card);
  });
 }
@@ -207,6 +208,7 @@ function updateProgress(){
  document.getElementById('emptyState').hidden=lessons.length>0;
 }
 drawLessons();updateProgress();
+path.addEventListener('click',e=>{const card=e.target.closest('[data-lesson-index]');if(!card||card.disabled)return;openQuiz(Number(card.dataset.lessonIndex));});
 const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('quizNext'),resultBox=document.getElementById('quizResult'),timerEl=document.getElementById('quizTimer');
 let activeLesson=0,questionIndex=0,answered=false,quizStart=0,questionStart=0,timerInterval=null,elapsed=0,earned=0,correctCount=0,lastPrize='';
 let correctPositions=[],optionOrder=[];
