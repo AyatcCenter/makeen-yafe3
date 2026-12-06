@@ -194,6 +194,7 @@ function drawLessons(){
   card.querySelector('.lesson-name').textContent=lesson.title;
   card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
   card.disabled=!unlocked(i);
+  if(unlocked(i))card.addEventListener('click',function(ev){ev.preventDefault();openQuiz(i);});
   path.appendChild(card);
  });
 }
@@ -208,7 +209,7 @@ function updateProgress(){
  document.getElementById('emptyState').hidden=lessons.length>0;
 }
 drawLessons();updateProgress();
-path.addEventListener('click',e=>{const card=e.target.closest('[data-lesson-index]');if(!card||card.disabled)return;openQuiz(Number(card.dataset.lessonIndex));});
+
 const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('quizNext'),resultBox=document.getElementById('quizResult'),timerEl=document.getElementById('quizTimer');
 let activeLesson=0,questionIndex=0,answered=false,quizStart=0,questionStart=0,timerInterval=null,elapsed=0,earned=0,correctCount=0,lastPrize='';
 let correctPositions=[],optionOrder=[];
