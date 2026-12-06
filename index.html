@@ -208,13 +208,12 @@ function showResult(){
  const all=prizes.flatMap(g=>g[1]);lastPrize=all[Math.floor(Math.random()*all.length)];
  localStorage.setItem('makeen_yafe3_last_prize',lastPrize);
  drawLessons();updateProgress();area.innerHTML='';feedback.className='feedback';nextBtn.hidden=true;
- const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nنقاط الاختبار: '+earned+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize+'\n\nرابط الاختبار: '+location.href;
+ const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
  resultBox.innerHTML='<h3>🎉 مبروك! انتهيت من الاختبار</h3>'+
  '<div>الطالب: <strong>'+escapeHtml(nameInput.value.trim())+'</strong></div>'+
  '<div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div>'+
  '<div>الإجابات الصحيحة: <strong>'+correctCount+' من 10</strong></div>'+
  '<div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div>'+
- '<div>نقاط الاختبار: <strong>'+earned+' نقطة</strong></div>'+
  '<div>مجموع نقاطك: <strong>'+total+' نقطة</strong></div>'+
  '<div>الاختبارات المجتازة: <strong>'+passed.size+' من '+lessons.length+'</strong></div>'+
  '<div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div>'+
