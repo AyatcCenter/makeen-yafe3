@@ -214,13 +214,14 @@ function updateProgress(){
  document.getElementById('totalLessons').textContent=lessons.length;
  document.getElementById('emptyState').hidden=lessons.length>0;
 }
-drawLessons();updateProgress();
+/* Initial rendering moved below getTotalPoints initialization. */
 
 const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('quizNext'),resultBox=document.getElementById('quizResult'),timerEl=document.getElementById('quizTimer');
 let activeLesson=0,questionIndex=0,answered=false,quizStart=0,questionStart=0,timerInterval=null,elapsed=0,earned=0,correctCount=0,lastPrize='';
 let correctPositions=[],optionOrder=[];
 function makeCorrectPositions(){const positions=[0,1,2,0,1,2,0,1,2,0];for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[positions[i],positions[j]]=[positions[j],positions[i]];}for(let i=1;i<positions.length;i++){if(positions[i]===positions[i-1]){const j=positions.findIndex((v,k)=>k>i&&v!==positions[i-1]);if(j!==-1)[positions[i],positions[j]]=[positions[j],positions[i]];}}return positions;}
 const getTotalPoints=()=>Number(localStorage.getItem('makeen_yafe3_f3_points')||0);
+drawLessons();updateProgress();
 function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
 function openQuiz(i){
