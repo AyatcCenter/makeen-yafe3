@@ -193,7 +193,20 @@ const prizes=[
 const path=document.getElementById('lessonPath'),nameInput=document.getElementById('studentName');
 const passed=new Set(JSON.parse(localStorage.getItem('makeen_momayez_f4_passed')||'[]'));
 nameInput.value=localStorage.getItem('makeen_momayez_student_name')||'';
-nameInput.addEventListener('input',()=>localStorage.setItem('makeen_yafe3_student_name',nameInput.value.trim()));
+const nameLabel=document.querySelector('label[for="studentName"]');
+function syncStudentName(){
+ const saved=localStorage.getItem('makeen_momayez_student_name')||'';
+ if(saved){
+  nameInput.value=saved;
+  nameInput.disabled=true;
+  nameInput.placeholder='تم تسجيل اسم الطالب';
+  if(nameLabel)nameLabel.textContent='اسم الطالب المسجل';
+ }else{
+  nameInput.disabled=false;
+  if(nameLabel)nameLabel.textContent='أهلًا بك! اكتب اسمك قبل أول اختبار';
+ }
+}
+syncStudentName();
 function unlocked(i){return i===0||passed.has(lessons[i-1].no);}
 function drawLessons(){
  path.innerHTML='';
@@ -244,8 +257,13 @@ window.launchLessonQuiz=function(index){
  try{
   const i=Number(index);
   if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
-  if(!nameInput.value.trim()){nameInput.focus();showToast('اكتب اسم الطالب أولًا قبل فتح الاختبار.');return;}
+  const savedName=localStorage.getItem('makeen_momayez_student_name')||'';
+  if(!savedName&&!nameInput.value.trim()){nameInput.focus();showToast('اكتب اسم الطالب قبل بدء أول اختبار فقط.');return;}
   if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+  if(!savedName){
+   localStorage.setItem('makeen_momayez_student_name',nameInput.value.trim());
+   syncStudentName();
+  }
   openQuiz(i);
  }catch(err){
   console.error('Lesson quiz error',err);
@@ -304,8 +322,8 @@ function showResult(){
  drawLessons();updateProgress();
  const studentName=nameInput.value.trim()||'طالب مكين';
  const message='إنجازي في رواق مكين - مميز الفصل الرابع 🌟\nاسم الطالب: '+studentName+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
- resultBox.innerHTML='<h3>🎉 مبروك! اجتزت الاختبار</h3><div>الطالب: <strong>'+escapeHtml(nameInput.value.trim()||'طالب مكين')+'</strong></div><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>الإجابات الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>مجموع نقاطك: <strong>'+total+' نقطة</strong></div><div>الاختبارات المجتازة: <strong>'+passed.size+' من '+lessons.length+'</strong></div><div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div><button type="button" class="result-share" id="resultShare">شارك نتيجتك ومكافأتك على تليجرام</button>';
- resultBox.className='result-box show';document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message),'_blank','noopener'));
+ resultBox.innerHTML='<h3>🎉 مبروك! اجتزت الاختبار</h3><div>الطالب: <strong>'+escapeHtml(nameInput.value.trim()||'طالب مكين')+'</strong></div><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>الإجابات الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>مجموع نقاطك: <strong>'+total+' نقطة</strong></div><div>الاختبارات المجتازة: <strong>'+passed.size+' من '+lessons.length+'</strong></div><div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div><button type="button" class="result-share" id="resultShare">شارك نتيجتك ومكافأتك على واتساب</button>';
+ resultBox.className='result-box show';document.getElementById('resultShare').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener'));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 nextBtn.addEventListener('click',()=>{if(!answered)return;if(questionIndex<9){questionIndex++;renderQuestion();return;}showResult();});
