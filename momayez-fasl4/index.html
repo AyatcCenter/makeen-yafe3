@@ -153,6 +153,7 @@ footer{padding:16px 0 4px}
 <section class="reward-banner">
 <div><span class="reward-kicker">مفاجآت تنتظرك</span><h2>كل إنجاز يستحق الاحتفال 🎁</h2><p>استعد للمكافآت التي تنتظرك بعد اجتياز الاختبارات.</p></div>
 <button class="reward" id="rewardBtn" type="button">اكتشف أنواع المكافآت</button>
+<button class="telegram" id="pageTelegramShare" type="button">شارك الموقع على تليجرام</button>
 </section>
 <footer>رواق مكين · مميز الفصل الدراسي الرابع</footer>
 </main>
@@ -343,6 +344,7 @@ nextBtn.addEventListener('click',()=>{if(!answered)return;if(questionIndex<9){qu
 document.getElementById('quizClose').addEventListener('click',()=>{stopTimer();modal.classList.remove('open');});
 modal.addEventListener('click',e=>{if(e.target===modal){e.preventDefault();e.stopPropagation();}});
 const rewardModal=document.getElementById('rewardModal');
+document.getElementById('pageTelegramShare').addEventListener('click',()=>{const message='تابعوا اختبارات رواق مكين - مميز الفصل الدراسي الرابع 🌟';window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message),'_blank','noopener');});
 document.getElementById('rewardBtn').addEventListener('click',()=>{
  document.getElementById('rewardList').innerHTML=prizes.map(group=>'<section class="reward-group"><h3>'+group[0]+'</h3>'+group[1].map(p=>'<div class="reward-item"><strong>•</strong>'+escapeHtml(p)+'</div>').join('')+'</section>').join('');
  rewardModal.classList.add('open');
