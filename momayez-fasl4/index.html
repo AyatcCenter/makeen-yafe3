@@ -192,10 +192,13 @@ const prizes=[
 ];
 const path=document.getElementById('lessonPath'),nameInput=document.getElementById('studentName');
 const passed=new Set(JSON.parse(localStorage.getItem('makeen_momayez_f4_passed')||'[]'));
-nameInput.value=localStorage.getItem('makeen_momayez_student_name')||'';
 const nameLabel=document.querySelector('label[for="studentName"]');
+function getSavedStudentName(){
+ return (localStorage.getItem('makeen_momayez_student_name')||localStorage.getItem('makeen_yafe3_student_name')||'').trim();
+}
 function syncStudentName(){
- const saved=localStorage.getItem('makeen_momayez_student_name')||'';
+ const saved=getSavedStudentName();
+ if(saved&&!localStorage.getItem('makeen_momayez_student_name'))localStorage.setItem('makeen_momayez_student_name',saved);
  if(saved){
   nameInput.value=saved;
   nameInput.disabled=true;
@@ -206,6 +209,14 @@ function syncStudentName(){
   if(nameLabel)nameLabel.textContent='أهلًا بك! اكتب اسمك قبل أول اختبار';
  }
 }
+nameInput.value=getSavedStudentName();
+nameInput.addEventListener('input',()=>{
+ const value=nameInput.value.trim();
+ if(value){
+  localStorage.setItem('makeen_momayez_student_name',value);
+  localStorage.setItem('makeen_yafe3_student_name',value);
+ }
+});
 syncStudentName();
 function unlocked(i){return i===0||passed.has(lessons[i-1].no);}
 function drawLessons(){
@@ -257,13 +268,15 @@ window.launchLessonQuiz=function(index){
  try{
   const i=Number(index);
   if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
-  const savedName=localStorage.getItem('makeen_momayez_student_name')||'';
+  let savedName=getSavedStudentName();
   if(!savedName&&!nameInput.value.trim()){nameInput.focus();showToast('اكتب اسم الطالب قبل بدء أول اختبار فقط.');return;}
   if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
   if(!savedName){
-   localStorage.setItem('makeen_momayez_student_name',nameInput.value.trim());
-   syncStudentName();
+   savedName=nameInput.value.trim();
+   localStorage.setItem('makeen_momayez_student_name',savedName);
+   localStorage.setItem('makeen_yafe3_student_name',savedName);
   }
+  syncStudentName();
   openQuiz(i);
  }catch(err){
   console.error('Lesson quiz error',err);
