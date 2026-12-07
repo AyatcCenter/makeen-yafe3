@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f4f7a">
+<title>رواق مكين – يافع الفصل الرابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f4f7a;--blue:#2b699e;--teal:#6bb8b7;--ink:#183b59;--muted:#71869a;--bg:#f3f7fb;--line:#dce7f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e3f0fa 0,transparent 32%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:26px 16px 48px}.hero,.panel,.welcome,.lesson,.quiz-card{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px #1f4f7a0c}
+.hero{border-radius:28px;padding:26px;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#fff,#eaf4fb)}.mark{width:100px;height:100px;border-radius:25px;background:#e2eff8;display:grid;place-items:center;font-size:42px;color:var(--blue)}
+.kicker{margin:0;color:var(--teal);font-weight:700}.hero h1{margin:4px 0;color:var(--navy);font-size:clamp(26px,5vw,40px)}.subtitle{margin:0;color:var(--muted)}.pill{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:30px;background:#e5f1fa;color:var(--blue);font-weight:700}
+.panel{margin-top:18px;border-radius:22px;padding:20px}.profile{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}label{display:block;font-weight:700;color:var(--navy);margin-bottom:8px}input{width:100%;padding:13px;border:1px solid #cbdbe8;border-radius:13px;font:inherit}.progress{min-width:180px;color:var(--muted);font-size:13px}.track{height:9px;background:#eaf0f5;border-radius:20px;margin-top:8px;overflow:hidden}.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6b9fce,var(--teal))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#f8fbfd;border:1px solid #e3edf4;border-radius:14px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--navy)}.stat small{color:var(--muted)}
+.welcome{margin-top:16px;padding:16px 20px;border-radius:18px;background:#edf6f7;border-color:#d6e9e8}.welcome strong{color:#245e68}.welcome p{margin:4px 0 0;color:#66848b;font-size:13px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:28px 2px 12px}.section h2{margin:0;color:var(--navy)}.count{background:#e8f2f8;color:#547894;border-radius:22px;padding:5px 12px;font-size:13px}
+.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{width:100%;border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;text-align:right;font:inherit;color:inherit;cursor:pointer}.lesson:disabled{opacity:.55;cursor:not-allowed}.num{width:40px;height:40px;border-radius:12px;background:#edf3f8;display:grid;place-items:center;font-weight:700;color:var(--blue);flex-shrink:0}.lesson-name{font-weight:700;flex:1}.status{font-size:12px;color:#28734a;background:#e6f3eb;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button{border:0;border-radius:13px;padding:12px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}.telegram{background:var(--blue);color:#fff}.reward{background:#f9f2df;color:#755b27;border:1px solid #eee1c2}.note{font-size:13px;color:var(--muted);line-height:1.8}
+.modal{position:fixed;inset:0;background:#102e4a99;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}.quiz-card{width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:20px}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.quiz-top h2{margin:0;color:var(--navy);font-size:21px}.close{background:#edf3f8;color:var(--navy)}.meta{font-size:13px;color:var(--muted);margin:10px 0}.timer{padding:9px 12px;border-radius:12px;background:#eef6fb;color:var(--navy);font-weight:700;display:flex;justify-content:space-between}
+.question{font-size:18px;font-weight:700;line-height:1.8;margin:18px 0 12px}.answer{display:block;width:100%;text-align:right;margin:9px 0;background:#f5f8fb;border:1px solid var(--line);color:var(--ink);font-weight:500}.answer:disabled{opacity:1}.answer.correct{background:#e7f5ec;border-color:#7dc69a;color:#17633a}.answer.wrong{background:#fff0ed;border-color:#e6a093;color:#9b3829}.feedback{display:none;margin:14px 0;padding:12px;border-radius:12px;background:#f1f6fa;line-height:1.8}.feedback.show{display:block}.next{width:100%;background:var(--blue);color:white;margin-top:8px}.result{display:none;margin-top:15px;padding:17px;border-radius:16px;background:#f2fbf5;border:1px solid #cfe3d5;line-height:1.9}.result.show{display:block}.share{width:100%;background:var(--blue);color:#fff;margin-top:12px}.prize{background:#fff7e5;padding:12px;border:1px dashed #d6ae55;border-radius:12px;text-align:center;color:#765314;margin-top:10px}
+footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
+@media(max-width:650px){.wrap{padding:14px 12px 35px}.hero{padding:17px}.mark{width:70px;height:70px;font-size:30px}.profile{grid-template-columns:1fr}.progress{min-width:0}.stats{gap:6px}.stat{padding:9px 4px}.stat strong{font-size:18px}.path{grid-template-columns:1fr}.lesson{padding:12px}.actions button{width:100%}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="mark">✦</div><div><p class="kicker">رحلة جديدة من التعلم والإنجاز</p><h1>رواق مكين</h1><p class="subtitle">كل محطة تقرّبك من إنجاز جديد</p><span class="pill">يافع · الفصل الدراسي الرابع</span></div></header>
+<section class="panel"><div class="profile"><div><label for="studentName">أهلًا بك! اكتب اسمك لنبدأ</label><input id="studentName" maxlength="60" placeholder="اسم الطالب" autocomplete="name"></div><div class="progress"><div><span>إنجازك في المسار</span> <b id="progressText">0 من 3</b></div><div class="track"><span id="progressBar"></span></div></div></div><div class="stats"><div class="stat"><strong id="points">0</strong><small>إجمالي النقاط</small></div><div class="stat"><strong id="passedCount">0</strong><small>اختبارات اجتزتها</small></div><div class="stat"><strong>3</strong><small>محطات المسار</small></div></div></section>
+<section class="welcome"><strong>خطوة بخطوة نحو التميّز 🌿</strong><p>ابدأ من الأسبوع العاشر في التقويم، واجتز الاختبارات بالترتيب، واجمع نقاطك وافتح محطات جديدة.</p></section>
+<div class="section"><h2>محطات المسار</h2><span class="count" id="available">1 اختبار متاح</span></div><section class="path" id="lessonPath"></section>
+<div class="actions"><button class="telegram" id="homeShare">شارك تقدمك على تليجرام</button><button class="reward" id="rewardBtn">🎁 اكتشف المكافآت</button></div>
+<p class="note">تظهر هنا الدروس الواردة في مقرر الفصل الرابع فقط، بدءًا من الأسبوع العاشر. الدروس الواردة في التقويم وغير الموجودة في الكتاب لم تُضف إلى الاختبارات.</p>
+<footer>رواق مكين · يافع الفصل الدراسي الرابع</footer></main>
+<div class="modal" id="quizModal" role="dialog" aria-modal="true"><div class="quiz-card"><div class="quiz-top"><h2 id="quizTitle">اختبار الدرس</h2><button class="close" id="quizClose">إغلاق ✕</button></div><div class="meta" id="quizMeta"></div><div class="timer"><span>⏱️ الوقت المستغرق</span><strong id="timer">00:00</strong></div><div id="questionArea"></div><div class="feedback" id="feedback"></div><button class="next" id="nextBtn" hidden>التالي ←</button><div class="result" id="result"></div></div></div>
+<div class="modal" id="rewardModal" role="dialog" aria-modal="true"><div class="quiz-card"><div class="quiz-top"><h2>مكافآت الإنجاز 🎁</h2><button class="close" id="rewardClose">إغلاق ✕</button></div><p class="note">كل اختبار تجتازه يقرّبك من مكافأة جميلة، اختر مكافأتك مع أسرتك.</p><div id="rewardText"></div></div></div>
+<script>
+const lessons=[
+{no:1,title:"آداب المشي إلى المسجد وانتظار الصلاة",week:"الأسبوع العاشر",pages:"81–88",questions:[
+{q:"ما أول أدب ذكره الكتاب عند الخروج إلى الصلاة؟",o:["الحرص على دعاء الخروج من المنزل","الإسراع في المشي","رفع الصوت بالذكر"],a:0,p:81},
+{q:"ماذا ينبغي للمسلم عند الذهاب إلى المسجد؟",o:["الخروج مبكرًا","الخروج عند إقامة الصلاة فقط","التأخر عن الصلاة"],a:0,p:82},
+{q:"كيف يكون الذهاب إلى المسجد كما ورد في الدرس؟",o:["متطهرًا ماشيًا","مسرعًا دون طهارة","راكبًا مع رفع الصوت"],a:0,p:82},
+{q:"ما أثر خطوات المشي إلى المسجد في الحديث الوارد بالدرس؟",o:["إحداهما تحط خطيئة والأخرى ترفع درجة","تزيد المال","تغني عن الصلاة"],a:0,p:82},
+{q:"ما المقصود بالسكينة في آداب المشي إلى الصلاة؟",o:["المشي بدون سرعة","حسن الهيئة","رفع الصوت"],a:0,p:83},
+{q:"ما المقصود بالوقار في الدرس؟",o:["حسن الهيئة","المشي بسرعة","الحديث بصوت مرتفع"],a:0,p:83},
+{q:"بأي قدم يبدأ المسلم عند دخول المسجد؟",o:["اليمنى","اليسرى","أي قدم"],a:0,p:84},
+{q:"بأي قدم يخرج المسلم من المسجد؟",o:["اليسرى","اليمنى","كلتا القدمين معًا"],a:0,p:84},
+{q:"ماذا يفعل من دخل المسجد قبل أن يجلس؟",o:["يصلي ركعتين","يجلس مباشرة","ينشغل بالحديث"],a:0,p:87},
+{q:"بماذا تدعو الملائكة لمن ينتظر الصلاة في مصلاه ما لم يُحدث؟",o:["اللهم اغفر له، اللهم ارحمه","اللهم ارزقه مالًا","اللهم اجعله مسافرًا"],a:0,p:88}
+]},
+{no:2,title:"فضل ذكر الله – أذكار ما بعد الصلاة",week:"الأسبوع الحادي عشر",pages:"91–95",questions:[
+{q:"كم مرة يقول المصلي: أستغفر الله، بعد الصلاة؟",o:["ثلاث مرات","مرة واحدة","سبع مرات"],a:0,p:91},
+{q:"بأي ذكر يأتي بعد الاستغفار كما ورد في الدرس؟",o:["اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام","سبحان ربي الأعلى","رب اغفر لي ولوالدي"],a:0,p:91},
+{q:"ما الذكر الذي يتضمن: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد؟",o:["ذكر التوحيد بعد الصلاة","دعاء دخول المسجد","دعاء الاستفتاح"],a:0,p:91},
+{q:"ما الذكر الذي يرد مع التهليل في أذكار ما بعد الصلاة؟",o:["لا حول ولا قوة إلا بالله","سبحان ربي العظيم","اللهم صل على محمد فقط"],a:0,p:92},
+{q:"ما الآية التي يحث الدرس على قراءتها بعد الصلاة؟",o:["آية الكرسي","آية الدين","آخر آية من سورة الكهف"],a:0,p:92},
+{q:"ما السور الثلاث التي يذكرها الدرس ضمن أذكار ما بعد الصلاة؟",o:["الإخلاص والفلق والناس","الفاتحة والبقرة وآل عمران","الفيل وقريش والماعون"],a:0,p:92},
+{q:"كم مرة يسبح ويحمد ويكبر المسلم في الذكر الوارد بالحديث؟",o:["ثلاثًا وثلاثين لكل منها","عشر مرات لكل منها","مئة مرة لكل منها"],a:0,p:93},
+{q:"بماذا يتمم المسلم المائة بعد التسبيح والتحميد والتكبير؟",o:["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير","أستغفر الله العظيم","اللهم أنت السلام"],a:0,p:93},
+{q:"ما فضل قراءة آية الكرسي دبر كل صلاة مكتوبة كما ورد في الحديث؟",o:["لا يمنعه من دخول الجنة إلا أن يموت","تغنيه عن الصلاة التالية","تسقط عنه جميع التكاليف"],a:0,p:93},
+{q:"ماذا يفعل من احتاج إلى القيام بعد الصلاة مباشرة؟",o:["يقرأ الأذكار ماشيا أو راكبًا","يترك الأذكار","يؤجلها حتى اليوم التالي"],a:0,p:95}
+]},
+{no:3,title:"فضل النوافل وقدرها وصلاة الضحى والوتر",week:"الأسبوع الثاني عشر",pages:"96–100",questions:[
+{q:"ما المقصود بصلاة التطوع؟",o:["الصلاة التي يؤديها المسلم زيادة على الفريضة","الصلاة المفروضة فقط","صلاة الجنازة فقط"],a:0,p:96},
+{q:"ماذا يحدث إذا كان في صلاة المسلم نقص في الفريضة كما ورد في الحديث؟",o:["يُنظر هل له من تطوع فيُكمل به من فريضته","تسقط عنه الصلاة","يبدأ الصلاة من جديد دائمًا"],a:0,p:96},
+{q:"كم عدد ركعات السنن الرواتب المذكور في الدرس؟",o:["اثنتا عشرة ركعة","عشر ركعات","ثماني ركعات"],a:0,p:97},
+{q:"متى تؤدى السنن الرواتب؟",o:["مع الصلوات المفروضة قبلها أو بعدها","في أي وقت دون ارتباط بالفرائض","بعد منتصف الليل فقط"],a:0,p:97},
+{q:"ما الفرق الذي ذكره الكتاب بين السنن الرواتب وبقية النوافل؟",o:["الرواتب مع الصلوات المفروضة، والنوافل في أوقات أخرى عدا أوقات النهي","لا فرق بينهما","النوافل لا تصلى إلا بعد الفجر"],a:0,p:97},
+{q:"متى يبدأ وقت صلاة الوتر؟",o:["بعد صلاة العشاء إلى طلوع الفجر","بعد الظهر إلى العصر","من طلوع الشمس إلى الظهر"],a:0,p:98},
+{q:"ما حكم صلاة الوتر كما ورد في الدرس؟",o:["سنة مؤكدة","فرض عين","مباحة بلا فضل"],a:0,p:98},
+{q:"ما أقل عدد ركعات الوتر؟",o:["ركعة واحدة","ركعتان","ثلاث ركعات"],a:0,p:98},
+{q:"كيف تكون صلاة الوتر لمن صلى أكثر من ركعة وفق الصفة المذكورة؟",o:["يصلي ركعتين ويسلم، ثم يختم بركعة","يصلي جميع الركعات بتسليمة واحدة فقط","يصلي أربع ركعات ثم لا يسلم"],a:0,p:98},
+{q:"ما الدعاء الذي يكون في صلاة الوتر؟",o:["دعاء القنوت","دعاء دخول المسجد","دعاء الاستفتاح فقط"],a:0,p:98}
+]}
+];
+const KEY='makeen_yafe3_f4_v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');state.passed=state.passed||[];state.points=state.points||0;
+const nameInput=document.getElementById('studentName');nameInput.value=state.name||'';nameInput.addEventListener('input',()=>{state.name=nameInput.value.trim();save();});
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function unlocked(i){return i===0||state.passed.includes(lessons[i-1].no);}
+function draw(){const path=document.getElementById('lessonPath');path.innerHTML='';lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='lesson';b.disabled=!unlocked(i);b.innerHTML='<span class="num">'+(i+1)+'</span><span class="lesson-name"></span><span class="status"></span>';b.querySelector('.lesson-name').textContent=l.title;b.querySelector('.status').textContent=state.passed.includes(l.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 مغلق';if(unlocked(i))b.addEventListener('click',()=>start(i));path.appendChild(b);});document.getElementById('passedCount').textContent=state.passed.length;document.getElementById('points').textContent=state.points;document.getElementById('progressText').textContent=state.passed.length+' من '+lessons.length;document.getElementById('progressBar').style.width=(state.passed.length/lessons.length*100)+'%';document.getElementById('available').textContent=lessons.filter((_,i)=>unlocked(i)).length+' اختبارات متاحة';}
+const modal=document.getElementById('quizModal'),area=document.getElementById('questionArea'),feedback=document.getElementById('feedback'),next=document.getElementById('nextBtn'),result=document.getElementById('result');
+let active=0,qi=0,correct=0,earned=0,answered=false,started=0,interval=null,elapsed=0,prize='';
+const prizes=['شيكولاتة من ماما','ساندوتش تحبه','اختيار الحلوى في المشوار القادم','بابا يلعب معك 15 دقيقة','شهادة بطل مكين','اختيار لعبة تلعبها مع إخوتك','ماما تحكي لك حكاية'];
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function start(i){if(!nameInput.value.trim()){nameInput.focus();alert('اكتب اسمك أولًا لبدء الاختبار.');return;}active=i;qi=0;correct=0;earned=0;elapsed=0;started=Date.now();result.className='result';result.innerHTML='';modal.classList.add('open');document.getElementById('quizTitle').textContent=lessons[i].title;clearInterval(interval);interval=setInterval(()=>{elapsed=Math.floor((Date.now()-started)/1000);document.getElementById('timer').textContent=fmt(elapsed);},500);render();}
+function render(){answered=false;const item=lessons[active].questions[qi];document.getElementById('quizMeta').textContent=lessons[active].week+' · السؤال '+(qi+1)+' من 10 · صفحة '+item.p+' من المقرر';area.innerHTML='';const q=document.createElement('div');q.className='question';q.textContent=item.q;area.appendChild(q);let opts=item.o.map((v,i)=>({v,i}));for(let j=opts.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[opts[j],opts[k]]=[opts[k],opts[j]];}window.correctAnswer=opts.findIndex(x=>x.i===item.a);opts.forEach((o,j)=>{const b=document.createElement('button');b.className='answer';b.textContent=o.v;b.addEventListener('click',()=>choose(j));area.appendChild(b);});feedback.className='feedback';feedback.textContent='';next.hidden=true;next.textContent=qi===9?'إنهاء الاختبار':'التالي ←';}
+function choose(j){if(answered)return;answered=true;const buttons=[...area.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===window.correctAnswer)b.classList.add('correct');});if(j===window.correctAnswer){correct++;earned+=10;feedback.textContent='أحسنت! إجابة صحيحة ⭐ حصلت على 10 نقاط.';}else{buttons[j].classList.add('wrong');feedback.textContent='لا بأس! راجع صفحة '+lessons[active].questions[qi].p+' من المقرر وحاول في السؤال التالي.';}feedback.className='feedback show';next.hidden=false;}
+function finish(){clearInterval(interval);area.innerHTML='';feedback.className='feedback';next.hidden=true;if(correct<5){result.innerHTML='<h3>أحسنت المحاولة 🌱</h3><p>إجاباتك الصحيحة: <b>'+correct+' من 10</b></p><p>تحتاج إلى 5 إجابات صحيحة على الأقل لاجتياز الاختبار. راجع صفحات الدرس ثم حاول مرة أخرى.</p><button class="next" id="retry">أعد الاختبار</button>';result.className='result show';document.getElementById('retry').addEventListener('click',()=>start(active));return;}if(!state.passed.includes(lessons[active].no))state.passed.push(lessons[active].no);state.points+=earned;save();draw();prize=prizes[Math.floor(Math.random()*prizes.length)];const message='إنجازي في رواق مكين – يافع الفصل الرابع 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[active].title+'\nالإجابات الصحيحة: '+correct+' من 10\nالنقاط المكتسبة: '+earned+'\nمجموع نقاطي: '+state.points+'\nالمكافأة: '+prize;result.innerHTML='<h3>🎉 مبروك! اجتزت الاختبار</h3><div>الطالب: <b>'+esc(nameInput.value.trim())+'</b></div><div>الإجابات الصحيحة: <b>'+correct+' من 10</b></div><div>الوقت المستغرق: <b>'+fmt(elapsed)+'</b></div><div>النقاط المكتسبة: <b>'+earned+'</b></div><div>مجموع نقاطك: <b>'+state.points+'</b></div><div class="prize">🎁 مكافأتك: '+esc(prize)+'</div><button class="share" id="shareResult">شارك نتيجتك على تليجرام</button>';result.className='result show';document.getElementById('shareResult').addEventListener('click',()=>share(message));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function share(message){window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message),'_blank','noopener');}
+next.addEventListener('click',()=>{if(!answered)return;if(qi<9){qi++;render();}else finish();});
+document.getElementById('quizClose').addEventListener('click',()=>{clearInterval(interval);modal.classList.remove('open');});
+modal.addEventListener('click',e=>{if(e.target===modal){clearInterval(interval);modal.classList.remove('open');}});
+document.getElementById('homeShare').addEventListener('click',()=>share('أتابع رحلتي في رواق مكين – يافع الفصل الرابع 🌟\nاسم الطالب: '+(nameInput.value.trim()||'طالب مكين')+'\nالاختبارات المجتازة: '+state.passed.length+' من '+lessons.length+'\nمجموع النقاط: '+state.points));
+document.getElementById('rewardBtn').addEventListener('click',()=>{document.getElementById('rewardText').innerHTML=prizes.map(p=>'<div class="panel" style="margin:8px 0;padding:10px">'+esc(p)+'</div>').join('');document.getElementById('rewardModal').classList.add('open');});
+document.getElementById('rewardClose').addEventListener('click',()=>document.getElementById('rewardModal').classList.remove('open'));
+document.getElementById('rewardModal').addEventListener('click',e=>{if(e.target.id==='rewardModal')e.currentTarget.classList.remove('open');});
+draw();
+</script></body></html>
