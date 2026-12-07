@@ -246,7 +246,7 @@ window.launchLessonQuiz=function(index){
   modalElement.style.display='flex';
   modalElement.classList.add('open');
   document.getElementById('quizTitle').textContent='حدث خطأ في فتح الاختبار';
-  document.getElementById('questionArea').textContent='تعذر بدء الاختبار. أعيدي تحميل الصفحة وحاولي مرة أخرى.';
+  document.getElementById('questionArea').textContent='تفاصيل الخطأ: '+(err&&err.name?err.name+': ':'')+(err&&err.message?err.message:String(err))+' — أرسلي صورة هذه الرسالة للدعم.';
  }
 };
 function renderQuestion(){
