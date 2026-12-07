@@ -195,7 +195,11 @@ function drawLessons(){
   card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
   card.disabled=!unlocked(i);
   if(unlocked(i)){
-   card.onclick=function(ev){ev.preventDefault();ev.stopPropagation();try{openQuiz(i);}catch(err){console.error('Quiz launch error:',err);const m=document.getElementById('quizModal');m.classList.add('open');document.getElementById('quizTitle').textContent='تعذر تحميل الاختبار';document.getElementById('questionArea').textContent='حدث خطأ أثناء فتح الاختبار. أعيدي تحميل الصفحة، وإذا تكرر أرسلي هذه الرسالة للدعم.';}};
+   card.removeAttribute('disabled');
+   card.setAttribute('onclick','window.launchLessonQuiz('+i+');return false;');
+   card.style.pointerEvents='auto';
+   card.style.position='relative';
+   card.style.zIndex='2';
   }
   path.appendChild(card);
  });
@@ -229,6 +233,22 @@ function openQuiz(i){
  timerInterval=setInterval(()=>{elapsed=Math.floor((Date.now()-quizStart)/1000);timerEl.textContent=formatTime(elapsed);},500);
  renderQuestion();
 }
+window.launchLessonQuiz=function(index){
+ try{
+  const i=Number(index);
+  if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
+  if(!nameInput.value.trim()){showToast('اكتب اسم الطالب أولا لفتح الاختبار.');nameInput.focus();return;}
+  if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+  openQuiz(i);
+ }catch(err){
+  console.error('Lesson quiz error',err);
+  const modalElement=document.getElementById('quizModal');
+  modalElement.style.display='flex';
+  modalElement.classList.add('open');
+  document.getElementById('quizTitle').textContent='حدث خطأ في فتح الاختبار';
+  document.getElementById('questionArea').textContent='تعذر بدء الاختبار. أعيدي تحميل الصفحة وحاولي مرة أخرى.';
+ }
+};
 function renderQuestion(){
  const item=questions[activeLesson][questionIndex];answered=false;questionStart=Date.now();
  const correctPosition=correctPositions[questionIndex];
