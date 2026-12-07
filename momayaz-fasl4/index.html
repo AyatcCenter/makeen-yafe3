@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b7b"><title>مميز فصل رابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#204f70;--blue:#397da3;--teal:#6baba8;--bg:#f2f7fa;--line:#dce8ee;--ink:#24445a;--muted:#718797}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e2f0f5,transparent 34%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:22px 15px 45px}.hero,.panel,.quiz{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px #204f7010}
+.hero{padding:27px 25px;background:linear-gradient(125deg,#fff,#e9f4f8);text-align:center}.kicker{color:var(--teal);font-weight:700;font-size:14px}.hero h1{margin:5px 0;color:var(--navy);font-size:clamp(29px,5vw,42px)}.hero p{margin:5px 0 0;color:var(--muted)}
+.panel{margin-top:17px;padding:19px}.profile{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}label{display:block;font-weight:700;margin-bottom:7px;color:var(--navy)}input{width:100%;border:1px solid #cbdce6;border-radius:12px;padding:12px;font:inherit}button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:12px 16px;font-weight:700}.progress{min-width:165px;color:var(--muted);font-size:13px}.track{height:8px;background:#eaf0f4;border-radius:20px;margin-top:7px;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));width:0}
+h2{color:var(--navy);font-size:21px;margin:22px 3px 12px}.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.lesson{display:flex;align-items:center;gap:12px;text-align:right;background:#fff;border:1px solid var(--line);color:var(--navy);min-height:75px}.lesson:disabled{opacity:.55;cursor:not-allowed}.n{width:37px;height:37px;display:grid;place-items:center;background:#eaf3f7;border-radius:12px;color:var(--blue);flex-shrink:0}.lesson small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.quiz{display:none;margin-top:17px;padding:20px}.quiz.show{display:block}.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.quiz-head h2{margin:0}.quiet{background:#edf3f6;color:var(--navy)}.meta{color:var(--muted);font-size:13px;margin:12px 0}.q{font-size:19px;font-weight:700;line-height:1.9;margin:14px 0}.option{display:block;width:100%;text-align:right;background:#f5f8fa;border:1px solid var(--line);color:var(--ink);margin:9px 0;font-weight:500}.option:disabled{opacity:1}.option.good{background:#e8f5ed;border-color:#87c69d;color:#21633c}.option.bad{background:#fff0ed;border-color:#e5a59a;color:#963d30}.feedback{display:none;background:#eff5f8;border-radius:12px;padding:12px;line-height:1.8;margin:13px 0}.feedback.show{display:block}.next{width:100%;background:var(--blue);color:#fff;margin-top:8px}.result{display:none;padding:16px;background:#edf7f0;border-radius:15px;line-height:1.9;margin-top:12px}.result.show{display:block}.note{font-size:13px;color:var(--muted);line-height:1.8;margin-top:17px}
+@media(max-width:620px){.profile{grid-template-columns:1fr}.lessons{grid-template-columns:1fr}.progress{min-width:0}.hero{padding:22px 15px}.panel,.quiz{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="kicker">رحلة التعلّم والتميّز</div><h1>مميز فصل رابع</h1><p>اختبر فهمك في أول خمسة دروس من مقرر حياة النبي ﷺ</p></header>
+<section class="panel"><div class="profile"><div><label for="student">اسم الطالب</label><input id="student" placeholder="اكتب اسمك هنا" autocomplete="name"></div><div class="progress"><div id="progressText">0 من 5 اختبارات مجتازة</div><div class="track"><span id="bar"></span></div></div></div>
+<h2>اختر الدرس لبدء الاختبار</h2><div class="lessons" id="lessons"></div><p class="note">كل اختبار يتكوّن من 10 أسئلة. يلزم الحصول على 5 إجابات صحيحة على الأقل لاجتياز الاختبار وفتح الدرس التالي. عند الخطأ ستظهر لك صفحة المراجعة من الكتاب.</p></section>
+<section class="quiz" id="quiz"><div class="quiz-head"><h2 id="quizTitle"></h2><button class="quiet" id="close">إغلاق</button></div><div class="meta" id="meta"></div><div id="question"></div><div class="feedback" id="feedback"></div><button class="next" id="next" hidden>التالي</button><div class="result" id="result"></div></section>
+</main>
+<script>
+const lessons=[
+{title:"أتعلم سيرة النبي ﷺ",pages:"5–15"},
+{title:"أوصاف النبي ﷺ",pages:"16–24"},
+{title:"فضل النبي ﷺ",pages:"25–37"},
+{title:"عيش النبي ﷺ",pages:"38–43"},
+{title:"بيت النبي ﷺ",pages:"44–45"}
+];
+const questions=[
+[
+{q:"من رحمة الله تعالى بالناس أنه أرسل إليهم من يرشدهم إلى عبادته، وهم؟",o:["الأنبياء والرسل","التجار","الحكماء فقط"],a:0,p:5},
+{q:"لماذا أرسل الله النبي محمدًا ﷺ كما ورد في التمهيد؟",o:["بعد انتشار الضلال والشرك والانحراف","ليكون ملكًا على الناس","ليعلّم الناس التجارة"],a:0,p:5},
+{q:"إلى ماذا دعا النبي ﷺ الناس؟",o:["إلى الإسلام وعبادة الله وحده","إلى عبادة الملائكة","إلى ترك الفرائض"],a:0,p:5},
+{q:"أيّ مما يأتي ذكره الدرس من أعمال الإسلام؟",o:["إقامة الصلاة وإيتاء الزكاة","ترك الصلاة","الانشغال بالدنيا فقط"],a:0,p:5},
+{q:"من أسباب دراسة سيرة النبي ﷺ؟",o:["الاقتداء به في أقواله وأفعاله","معرفة أخبار الملوك فقط","حفظ أسماء البلدان"],a:0,p:5},
+{q:"من الأمور التي نتعرف عليها بدراسة سيرة النبي ﷺ؟",o:["حياته وعيشه وأخلاقه وصفاته وأسرته","أسماء التجار في مكة","أحوال الملوك بعده"],a:0,p:5},
+{q:"ما المقصود بالحديث كما عرّفه الكتاب؟",o:["أقوال النبي ﷺ وأفعاله وما أقرّه عليه أصحابه","أحداث حياته فقط","أقوال الصحابة وحدها"],a:0,p:9},
+{q:"ما المقصود بالسيرة؟",o:["حياة النبي ﷺ","أقوال الناس","أسماء الغزوات فقط"],a:0,p:9},
+{q:"من الذي بشّر بالنبي ﷺ باسم أحمد كما ورد في الدرس؟",o:["عيسى عليه السلام","موسى عليه السلام","إبراهيم عليه السلام"],a:0,p:9},
+{q:"من الذي لُقّب النبي ﷺ بالأمين؟",o:["قومه/قريش","أهل المدينة","الروم"],a:0,p:10}
+],
+[
+{q:"كيف وصف الكتاب لون بشرة النبي ﷺ؟",o:["أبيض مشرب بحمرة","شديد السمرة","أسمر داكن"],a:0,p:18},
+{q:"كيف كان طول النبي ﷺ؟",o:["ليس بالطويل ولا بالقصير","طويلًا جدًا","قصيرًا"],a:0,p:18},
+{q:"كيف وصف الدرس وجه النبي ﷺ؟",o:["أحسن الناس وجهًا","طويلًا نحيفًا","صغيرًا جدًا"],a:0,p:18},
+{q:"ماذا كان من أوصاف شعر النبي ﷺ كما ورد في الدرس؟",o:["كان كثيفًا","كان أشقر","كان أبيض كله"],a:0,p:18},
+{q:"من الصحابة الذين وصفوا لنا النبي ﷺ؟",o:["البراء بن عازب رضي الله عنه","فرعون","أبو لهب"],a:0,p:20},
+{q:"بماذا وصف البراء بن عازب رضي الله عنه النبي ﷺ؟",o:["أحسن الناس وجهًا وخلقًا","أطول الناس قامة","أشد الناس صوتًا"],a:0,p:20},
+{q:"ما اسم الصحابي الذي تناول الدرس وصفه للنبي ﷺ؟",o:["البراء بن عازب","زيد بن ثابت","عبد الله بن عباس"],a:0,p:21},
+{q:"كم حديثًا روى البراء بن عازب رضي الله عنه كما ذكر الدرس؟",o:["160 حديثًا","60 حديثًا","260 حديثًا"],a:0,p:21},
+{q:"لماذا لم يأذن النبي ﷺ للبراء بن عازب بالمشاركة في غزوة بدر؟",o:["لصغر سنه","لأنه كان مريضًا","لأنه كان مسافرًا"],a:0,p:21},
+{q:"وصف البراء رضي الله عنه النبي ﷺ بأنه ليس طويلًا شديد الطول ولا قصيرًا؛ أي وصف يناسب ذلك؟",o:["رَبْعة","طويل جدًا","قصير جدًا"],a:0,p:21}
+],
+[
+{q:"بماذا وصف الدرس النبي ﷺ بين الناس؟",o:["أنه أفضل الناس","أنه أغنى الناس","أنه أكثرهم تجارة"],a:0,p:26},
+{q:"ما الوصف الذي ورد للنبي ﷺ في الدرس؟",o:["خليل الله","ملك الملوك","صاحب الكنوز"],a:0,p:26},
+{q:"من الذي يستفتح باب الجنة كما ورد في الدرس؟",o:["النبي ﷺ","أول تاجر","أول ملك"],a:0,p:26},
+{q:"ماذا قال النبي ﷺ عن مكانته يوم القيامة؟",o:["أنا سيد ولد آدم يوم القيامة","أنا أغنى ولد آدم","أنا أطول ولد آدم"],a:0,p:26},
+{q:"ما الذي يذكره الحديث عن النبي ﷺ يوم القيامة؟",o:["أنه أول من ينشق عنه القبر","أنه آخر من يُبعث","أنه لا يُبعث"],a:0,p:26},
+{q:"كيف وصف الأب النبي ﷺ في الحوار الوارد بالدرس؟",o:["أفضل الناس","أقوى الناس مالًا","أكثر الناس سفرًا"],a:0,p:27},
+{q:"ما أثر فضل النبي ﷺ الذي ذكره الحوار؟",o:["هداية الناس بعد فضل الله","زيادة أموال الناس","تعليم الزراعة فقط"],a:0,p:27},
+{q:"ما الذي يُطلب منا عند سماع اسم النبي ﷺ كما في الدرس؟",o:["الصلاة والسلام عليه","رفع الصوت","تغيير الموضوع"],a:0,p:29},
+{q:"متى ذكر الدرس الصلاة على النبي ﷺ؟",o:["عند الدعاء وبعد الأذان","عند الطعام فقط","قبل النوم فقط"],a:0,p:29},
+{q:"أي سورة استشهد بها الدرس في الأمر بالصلاة على النبي ﷺ؟",o:["سورة الأحزاب","سورة الفيل","سورة المسد"],a:0,p:29}
+],
+[
+{q:"كيف وصف الدرس زهد النبي ﷺ في الدنيا؟",o:["كان أزهد الناس في الدنيا","كان يجمع الأموال","كان يطلب الذهب"],a:0,p:38},
+{q:"ماذا كان موقف النبي ﷺ من الجبال لو صارت ذهبًا؟",o:["لم يكن ذلك غايته، وكان زاهدًا","كان يجمعها لنفسه","كان يبيعها"],a:0,p:38},
+{q:"ماذا كان النبي ﷺ يفعل بما يأتيه من الأموال؟",o:["كان يتصدق بما يأتيه","كان يدخره كله","كان يشتري به القصور"],a:0,p:38},
+{q:"بماذا كان النبي ﷺ يرضى في المعيشة كما ورد في الدعاء؟",o:["القوت والكفاية","الترف وكثرة المال","القصور الواسعة"],a:0,p:38},
+{q:"كم يومًا متتابعًا لم يشبع النبي ﷺ من خبز البر كما ورد عن عائشة رضي الله عنها؟",o:["ثلاثة أيام","يومًا واحدًا","سبعة أيام"],a:0,p:38},
+{q:"ممّ كان فراش النبي ﷺ؟",o:["من جلد محشو بالليف","من حرير","من صوف فاخر"],a:0,p:39},
+{q:"بماذا كانت وسادة النبي ﷺ محشوة؟",o:["بالليف","بالريش","بالقطن"],a:0,p:39},
+{q:"ماذا ترك النبي ﷺ بعد وفاته من المال كما ورد في الحديث؟",o:["لم يترك دينارًا ولا درهمًا ولا شاة ولا بعيرًا","ترك كنوزًا كثيرة","ترك ذهبًا وفضة"],a:0,p:39},
+{q:"ما الذي تركه النبي ﷺ كما ورد في حديث عمرو بن الحارث؟",o:["سلاحه وبغلته البيضاء وأرضًا جعلها صدقة","بيتًا من ذهب","إبلًا كثيرة"],a:0,p:39},
+{q:"كيف كانت معيشة النبي ﷺ كما يعرض الدرس؟",o:["قائمة على الزهد والقناعة","قائمة على الترف","قائمة على جمع المال"],a:0,p:38}
+],
+[
+{q:"ما وظيفة البيت كما ورد في تمهيد الدرس؟",o:["مكان السكن الذي تجتمع فيه الأسرة","مكان التجارة فقط","مكان استقبال الحكام فقط"],a:0,p:44},
+{q:"أين بنى النبي ﷺ بيته بعد بناء المسجد؟",o:["بجوار المسجد","بعيدًا عن المسجد","داخل السوق"],a:0,p:44},
+{q:"كيف كان بيت النبي ﷺ؟",o:["متواضعًا زاهدًا في الدنيا","قصرًا كبيرًا","مبنيًا من الذهب"],a:0,p:44},
+{q:"كم حجرة كانت في بيت النبي ﷺ كما ورد في الدرس؟",o:["حجرة واحدة","عشر حجرات","ثلاثون حجرة"],a:0,p:44},
+{q:"ممّ بُنيت حجرة النبي ﷺ؟",o:["من اللبن وسقفها من الجريد","من الرخام والذهب","من الحديد"],a:0,p:44},
+{q:"كيف كانت سعة بيت النبي ﷺ؟",o:["لم تكن واسعة","كانت واسعة جدًا","كانت أكبر بيوت المدينة"],a:0,p:44},
+{q:"كيف كان النبي ﷺ يتعامل مع فراشه نهارًا؟",o:["يبسطه بالنهار للجلوس عليه","يتركه في مكانه دون استعمال","يخرجه إلى المسجد"],a:0,p:45},
+{q:"ماذا كان للنبي ﷺ يجلس عليه؟",o:["كرسي","عرش","سرير مرتفع"],a:0,p:45},
+{q:"كيف كان النبي ﷺ يقسم المبيت بين زوجاته؟",o:["لكل زوجة حجرة، ويبيت عند زوجته التي هو عندها","يجمعهن في حجرة واحدة","لا يبيت في بيته"],a:0,p:45},
+{q:"ماذا كان يفعل النبي ﷺ أحيانًا في بيته بحسب الدرس؟",o:["يستضيف بعض أقرباء زوجاته","يمنع زيارة الأقارب دائمًا","يترك بيته أيامًا طويلة"],a:0,p:45}
+]
+];
+const $=id=>document.getElementById(id);let current=0,index=0,correct=0,answered=false;
+const done=new Set(JSON.parse(localStorage.getItem("momayaz4_done")||"[]"));
+$("student").value=localStorage.getItem("momayaz4_name")||"";
+$("student").addEventListener("input",()=>localStorage.setItem("momayaz4_name",$("student").value));
+function draw(){const root=$("lessons");root.innerHTML="";lessons.forEach((l,i)=>{const b=document.createElement("button");b.className="lesson";b.disabled=i>0&&!done.has(i-1);b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+l.title+'<small>صفحات '+l.pages+' · '+(done.has(i)?"اجتزت الاختبار":b.disabled?"أكمل الدرس السابق":"ابدأ الاختبار")+'</small></span>';b.addEventListener("click",()=>start(i));root.appendChild(b)});$("progressText").textContent=done.size+" من 5 اختبارات مجتازة";$("bar").style.width=(done.size/5*100)+"%";}
+function start(i){current=i;index=0;correct=0;$("quiz").classList.add("show");$("quizTitle").textContent=lessons[i].title;$("result").className="result";$("result").innerHTML="";showQ();$("quiz").scrollIntoView({behavior:"smooth",block:"start"});}
+function showQ(){answered=false;const item=questions[current][index];$("meta").textContent="السؤال "+(index+1)+" من 10 · صفحة "+item.p+" من الكتاب";$("question").innerHTML="";const q=document.createElement("div");q.className="q";q.textContent=item.q;$("question").appendChild(q);$("feedback").className="feedback";$("next").hidden=true;$("next").textContent=index===9?"عرض النتيجة":"السؤال التالي";item.o.forEach((v,j)=>{const b=document.createElement("button");b.className="option";b.textContent=v;b.addEventListener("click",()=>choose(j));$("question").appendChild(b);});}
+function choose(j){if(answered)return;answered=true;const item=questions[current][index],buttons=[...$("question").querySelectorAll(".option")];buttons.forEach((b,k)=>{b.disabled=true;if(k===item.a)b.classList.add("good")});if(j===item.a){correct++;$("feedback").textContent="إجابة صحيحة! أحسنت 🌟";}else{buttons[j].classList.add("bad");$("feedback").textContent="مش مشكلة! راجع صفحة "+item.p+" من الكتاب، وحاول تستفيد منها في السؤال التالي. 🌱";}$("feedback").classList.add("show");$("next").hidden=false;}
+$("next").addEventListener("click",()=>{if(!answered)return;if(index<9){index++;showQ();}else{const pass=correct>=5;if(pass){done.add(current);localStorage.setItem("momayaz4_done",JSON.stringify([...done]));draw();}$("question").innerHTML="";$("feedback").className="feedback";$("next").hidden=true;$("meta").textContent="انتهى الاختبار";$("result").innerHTML="<strong>"+(pass?"أحسنت! اجتزت الاختبار 🎉":"أحسنت المحاولة 🌱")+"</strong><p>إجاباتك الصحيحة: "+correct+" من 10.</p>"+(pass?"تم فتح الدرس التالي.":"راجع صفحات الدرس ثم أعد المحاولة.")+"<p>الطالب: "+escapeText($("student").value.trim()||"طالب مميز")+"</p>";$("result").classList.add("show");}});
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("close").addEventListener("click",()=>$("quiz").classList.remove("show"));draw();
+</script></body></html>
