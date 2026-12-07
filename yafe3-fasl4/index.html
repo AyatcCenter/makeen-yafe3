@@ -25,7 +25,7 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 </style></head>
 <body><main class="wrap">
 <header class="hero"><div class="mark">✦</div><div><p class="kicker">رحلة جديدة من التعلم والإنجاز</p><h1>رواق مكين</h1><p class="subtitle">كل محطة تقرّبك من إنجاز جديد</p><span class="pill">يافع · الفصل الدراسي الرابع</span></div></header>
-<section class="panel"><div class="profile"><div><label for="studentName">أهلًا بك! اكتب اسمك لنبدأ</label><input id="studentName" maxlength="60" placeholder="اسم الطالب" autocomplete="name"></div><div class="progress"><div><span>إنجازك في المسار</span> <b id="progressText">0 من 3</b></div><div class="track"><span id="progressBar"></span></div></div></div><div class="stats"><div class="stat"><strong id="points">0</strong><small>إجمالي النقاط</small></div><div class="stat"><strong id="passedCount">0</strong><small>اختبارات اجتزتها</small></div><div class="stat"><strong>3</strong><small>محطات المسار</small></div></div></section>
+<section class="panel"><div class="profile"><div><label for="studentName">أهلًا بك! اكتب اسمك لنبدأ</label><input id="studentName" maxlength="60" placeholder="اسم الطالب" autocomplete="name"></div><div class="progress"><div><span>إنجازك في المسار</span> <b id="progressText">0 من 4</b></div><div class="track"><span id="progressBar"></span></div></div></div><div class="stats"><div class="stat"><strong id="points">0</strong><small>إجمالي النقاط</small></div><div class="stat"><strong id="passedCount">0</strong><small>اختبارات اجتزتها</small></div><div class="stat"><strong>4</strong><small>محطات المسار</small></div></div></section>
 <section class="welcome"><strong>خطوة بخطوة نحو التميّز 🌿</strong><p>ابدأ من الأسبوع العاشر في التقويم، واجتز الاختبارات بالترتيب، واجمع نقاطك وافتح محطات جديدة.</p></section>
 <div class="section"><h2>محطات المسار</h2><span class="count" id="available">1 اختبار متاح</span></div><section class="path" id="lessonPath"></section>
 <div class="actions"><button class="telegram" id="homeShare">شارك تقدمك على تليجرام</button><button class="reward" id="rewardBtn">🎁 اكتشف المكافآت</button></div>
@@ -70,6 +70,18 @@ const lessons=[
 {q:"ما أقل عدد ركعات الوتر؟",o:["ركعة واحدة","ركعتان","ثلاث ركعات"],a:0,p:98},
 {q:"كيف تكون صلاة الوتر لمن صلى أكثر من ركعة وفق الصفة المذكورة؟",o:["يصلي ركعتين ويسلم، ثم يختم بركعة","يصلي جميع الركعات بتسليمة واحدة فقط","يصلي أربع ركعات ثم لا يسلم"],a:0,p:98},
 {q:"ما الدعاء الذي يكون في صلاة الوتر؟",o:["دعاء القنوت","دعاء دخول المسجد","دعاء الاستفتاح فقط"],a:0,p:98}
+]},
+{no:4,title:"صلاة الاستخارة",week:"الأسبوع الثالث عشر",pages:"101–102",questions:[
+{q:"متى يلجأ المسلم إلى صلاة الاستخارة؟",o:["عندما يتردد في أمر ويحتاج إلى طلب الخير من الله","بعد كل صلاة مفروضة","عند السفر فقط"],a:0,p:101},
+{q:"ما الغاية الأساسية من صلاة الاستخارة؟",o:["طلب أن يختار الله له الخير","معرفة الغيب","الاستغناء عن التفكير والمشورة"],a:0,p:101},
+{q:"من فوائد صلاة الاستخارة كما ورد في الدرس؟",o:["الشعور بالراحة والطمأنينة بعد تفويض الأمر لله","معرفة ما سيحدث بالتفصيل","ضمان تحقق كل ما يتمناه الإنسان"],a:0,p:101},
+{q:"ماذا يفعل المسلم قبل صلاة الاستخارة؟",o:["يتوضأ وضوءه للصلاة","يصوم يومًا كاملًا","ينتظر حتى يرى رؤيا"],a:0,p:101},
+{q:"كم ركعة يصلي المسلم للاستخارة؟",o:["ركعتين من غير الفريضة","ركعة واحدة","أربع ركعات فرضًا"],a:0,p:101},
+{q:"متى يدعو المسلم بدعاء الاستخارة؟",o:["بعد التسليم من الصلاة","قبل الوضوء","أثناء الأذان"],a:0,p:101},
+{q:"ماذا يسأل المسلم ربَّه في دعاء الاستخارة؟",o:["أن يقدّر له الخير وييسّره له ويبارك له فيه","أن يخبره بكل ما سيحدث مستقبلًا","أن يختار له ما يوافق هواه دائمًا"],a:0,p:102},
+{q:"هل يشترط بعد صلاة الاستخارة أن يرى المسلم حلمًا؟",o:["لا، ليس شرطًا أن يرى رؤيا أو إشارة","نعم، لا تصح الاستخارة دون حلم","نعم، ويجب أن يكون الحلم واضحًا"],a:0,p:102},
+{q:"ما الذي قد يشعر به المسلم بعد الاستخارة؟",o:["راحة وطمأنينة أو نفور من الأمر","يعرف الغيب يقينًا","لا يشعر بأي شيء أبدًا"],a:0,p:102},
+{q:"ماذا يُستحب للمسلم عند التردد في أمر مهم؟",o:["أن يستشير أهل الخبرة والعلم قبل الاستخارة وبعدها","أن يعتمد على رأيه وحده","أن يترك الأمر دون تفكير"],a:0,p:102}
 ]}
 ];
 const KEY='makeen_yafe3_f4_v1';
