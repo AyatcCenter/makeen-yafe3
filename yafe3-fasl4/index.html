@@ -275,7 +275,7 @@ function finish(){
  if(passed&&!state.passed.includes(lessons[active].no))state.passed.push(lessons[active].no);
  if(passed){state.points+=earned;save();draw();}
  prize=prizes[Math.floor(Math.random()*prizes.length)];
- const message='إنجازي في رواق مكين - يافع واحد 🌟\\nاسم الطالب: '+nameInput.value.trim()+'\\nالدرس: '+lessons[active].title+'\\nالإجابات الصحيحة: '+correct+' من 10\\nالوقت المستغرق: '+fmt(elapsed)+'\\nنقاط الاختبار: '+earned+'\\nمجموع نقاطي: '+state.points+'\\nالمكافأة: '+prize+'\\n\\nرابط الاختبار: '+QUIZ_LINK;
+ const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[active].title+'\nالإجابات الصحيحة: '+correct+' من 10\nالوقت المستغرق: '+fmt(elapsed)+'\nنقاط الاختبار: '+earned+'\nمجموع نقاطي: '+state.points+'\nالمكافأة: '+prize+'\n\nرابط الاختبار: '+QUIZ_LINK;
  result.innerHTML=(passed?'<h3>🎉 مبروك! اجتزت الاختبار</h3>':'<h3>أحسنت المحاولة 🌱</h3><p>تحتاج إلى 5 إجابات صحيحة على الأقل لاجتياز الاختبار. راجع صفحات الدرس واستفد من المحاولة القادمة.</p>')+
  '<div>الطالب: <b>'+esc(nameInput.value.trim())+'</b></div><div>الإجابات الصحيحة: <b>'+correct+' من 10</b></div><div>الوقت المستغرق: <b>'+fmt(elapsed)+'</b></div><div>نقاط الاختبار: <b>'+earned+'</b></div><div>مجموع نقاطك: <b>'+state.points+'</b></div><div class="prize">🎁 مكافأتك: '+esc(prize)+'</div><button class="share" id="shareResult">شارك إنجازك على تليجرام</button><button class="next" id="finishResult">إنهاء الاختبار</button>';
  result.className='result show';
