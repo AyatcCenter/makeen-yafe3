@@ -278,8 +278,8 @@ function chooseAnswer(index){
 function showResult(){
  stopTimer();area.innerHTML='';feedback.className='feedback';nextBtn.hidden=true;
  if(correctCount<5){
-  resultBox.innerHTML='<h3>أحسنت المحاولة 🌱</h3><div>إجاباتك الصحيحة: <strong>'+correctCount+' من 10</strong></div><p>تحتاج إلى 5 إجابات صحيحة على الأقل لاجتياز الاختبار. راجع صفحات الدرس الموضحة بجوار الأسئلة ثم حاول مرة أخرى.</p><button type="button" class="result-share" id="retryQuiz">أعد الاختبار</button>';
-  resultBox.className='result-box show';document.getElementById('retryQuiz').addEventListener('click',()=>openQuiz(activeLesson));return;
+  resultBox.innerHTML='<h3>انتهى الاختبار 🌱</h3><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>إجاباتك الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>نقاط هذه المحاولة: <strong>'+earned+'</strong></div><div>مجموع نقاطك: <strong>'+getTotalPoints()+' نقطة</strong></div><p>لم تصل بعد إلى درجة الاجتياز. يمكنك مراجعة الدرس والاستفادة مما تعلمته.</p><button type="button" class="result-share" id="closeResult">إنهاء</button>';
+  resultBox.className='result-box show';document.getElementById('closeResult').addEventListener('click',()=>modal.classList.remove('open'));return;
  }
  passed.add(lessons[activeLesson].no);localStorage.setItem('makeen_yafe3_f3_passed',JSON.stringify([...passed]));
  const total=getTotalPoints()+earned;localStorage.setItem('makeen_yafe3_f3_points',String(total));
