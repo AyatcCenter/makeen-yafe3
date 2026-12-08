@@ -100,10 +100,6 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
 <section class="path" id="lessonPath" aria-label="الدروس"></section>
 
 <section class="panel">
-<div class="actions">
-<button class="reward" id="rewardBtn" type="button">🎁 المكافأة</button>
-
-</div>
 <p class="note">تم تفعيل أول خمسة دروس للاختبار. كل سؤال مرتبط بصفحة من المقرر، ولا تفتح بقية الدروس في هذه المرحلة.</p>
 </section>
 <footer>رواق مكين · يافع الفصل الأول</footer>
@@ -119,9 +115,6 @@ footer{text-align:center;color:#8a9bab;font-size:12px;margin-top:24px}
   <button class="quiz-next" id="quizNext" type="button" hidden>السؤال التالي</button>
   <div class="result-box" id="quizResult" aria-live="polite"></div>
  </div>
-</div>
-<div class="quiz-modal" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
- <div class="quiz-card"><div class="quiz-top"><h2 id="rewardTitle">قائمة المكافآت 🎁</h2><button class="quiz-close" id="rewardClose" type="button">إغلاق ✕</button></div><div class="reward-list" id="rewardList"></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -226,13 +219,6 @@ function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<'
 nextBtn.addEventListener('click',()=>{if(!answered)return;if(questionIndex<9){questionIndex++;renderQuestion();return;}showResult();});
 document.getElementById('quizClose').addEventListener('click',()=>{stopTimer();modal.classList.remove('open');});
 modal.addEventListener('click',e=>{if(e.target===modal){e.preventDefault();e.stopPropagation();}});
-const rewardModal=document.getElementById('rewardModal');
-document.getElementById('rewardBtn').addEventListener('click',()=>{
- document.getElementById('rewardList').innerHTML=prizes.map(group=>'<section class="reward-group"><h3>'+group[0]+'</h3>'+group[1].map(p=>'<div class="reward-item"><strong>•</strong>'+escapeHtml(p)+'</div>').join('')+'</section>').join('');
- rewardModal.classList.add('open');
-});
-document.getElementById('rewardClose').addEventListener('click',()=>rewardModal.classList.remove('open'));
-rewardModal.addEventListener('click',e=>{if(e.target===rewardModal)rewardModal.classList.remove('open');});
 const toast=document.getElementById('toast');let toastTimer;
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);}
 </script>
