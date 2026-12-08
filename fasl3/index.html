@@ -151,7 +151,7 @@ footer{padding:16px 0 4px}
 
 <section class="reward-banner">
 <div><span class="reward-kicker">مفاجآت تنتظرك</span><h2>كل إنجاز يستحق الاحتفال 🎁</h2><p>استعد للمكافآت التي تنتظرك بعد اجتياز الاختبارات.</p></div>
-<button class="reward" id="rewardBtn" type="button">اكتشف أنواع المكافآت</button>
+
 </section>
 <footer>رواق مكين · يافع الفصل الثالث</footer>
 </main>
@@ -287,19 +287,17 @@ function showResult(){
  localStorage.setItem('makeen_yafe3_f3_last_prize',lastPrize);
  drawLessons();updateProgress();
  const studentName=nameInput.value.trim()||'طالب مكين';
- const message='إنجازي في رواق مكين - يافع الفصل الثالث 🌟\nاسم الطالب: '+studentName+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
+ const quizLink='https://ayatccenter.github.io/makeen-yafe3/fasl3/';
+ const message='إنجازي في رواق مكين - يافع الفصل الثالث 🌟\nاسم الطالب: '+studentName+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nنقاط الاختبار: '+earned+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize+'\n\nرابط الاختبار: '+quizLink;
  resultBox.innerHTML='<h3>🎉 مبروك! اجتزت الاختبار</h3><div>الطالب: <strong>'+escapeHtml(nameInput.value.trim()||'طالب مكين')+'</strong></div><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>الإجابات الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>مجموع نقاطك: <strong>'+total+' نقطة</strong></div><div>الاختبارات المجتازة: <strong>'+passed.size+' من '+lessons.length+'</strong></div><div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div><button type="button" class="result-share" id="resultShare">شارك نتيجتك ومكافأتك على تليجرام</button>';
- resultBox.className='result-box show';document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message),'_blank','noopener'));
+ resultBox.className='result-box show';document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(quizLink)+'&text='+encodeURIComponent(message),'_blank','noopener'));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 nextBtn.addEventListener('click',()=>{if(!answered)return;if(questionIndex<9){questionIndex++;renderQuestion();return;}showResult();});
 document.getElementById('quizClose').addEventListener('click',()=>{stopTimer();modal.classList.remove('open');});
-modal.addEventListener('click',e=>{if(e.target===modal){stopTimer();modal.classList.remove('open');}});
+modal.addEventListener('click',e=>{if(e.target===modal){e.preventDefault();e.stopPropagation();}});
 const rewardModal=document.getElementById('rewardModal');
-document.getElementById('rewardBtn').addEventListener('click',()=>{
- document.getElementById('rewardList').innerHTML=prizes.map(group=>'<section class="reward-group"><h3>'+group[0]+'</h3>'+group[1].map(p=>'<div class="reward-item"><strong>•</strong>'+escapeHtml(p)+'</div>').join('')+'</section>').join('');
- rewardModal.classList.add('open');
-});
+// تم حذف زر اكتشاف المكافآت من الواجهة.
 document.getElementById('rewardClose').addEventListener('click',()=>rewardModal.classList.remove('open'));
 rewardModal.addEventListener('click',e=>{if(e.target===rewardModal)rewardModal.classList.remove('open');});
 const toast=document.getElementById('toast');let toastTimer;
