@@ -193,7 +193,7 @@ function chooseAnswer(index){
  buttons.forEach((b,i)=>{b.disabled=true;if(i===correctDisplayIndex)b.classList.add('correct');});
  if(index!==correctDisplayIndex){
   buttons[index].classList.add('wrong');
-  feedback.textContent='إجابة غير صحيحة. راجع صفحة '+item.p+' من الكتاب. وضحنا لك الإجابة الصحيحة، وانتقل الآن للسؤال التالي.';
+  feedback.textContent='إجابة غير صحيحة. راجع صفحة '+item.p+' من الكتاب. انتقل الآن للسؤال التالي.';
  }else{
   correctCount++;
   const seconds=Math.floor((Date.now()-questionStart)/1000),bonus=seconds<=10?5:seconds<=20?3:seconds<=30?1:0;
@@ -208,7 +208,8 @@ function showResult(){
  const all=prizes.flatMap(g=>g[1]);lastPrize=all[Math.floor(Math.random()*all.length)];
  localStorage.setItem('makeen_yafe3_last_prize',lastPrize);
  drawLessons();updateProgress();area.innerHTML='';feedback.className='feedback';nextBtn.hidden=true;
- const message='إنجازي في رواق مكين - يافع الفصل الأول 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize;
+ const quizLink='https://ayatccenter.github.io/makeen-yafe3/';
+ const message='إنجازي في رواق مكين - يافع واحد 🌟\nاسم الطالب: '+nameInput.value.trim()+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\nنقاط الاختبار: '+earned+'\nمجموع نقاطي: '+total+'\nالمكافأة: '+lastPrize+'\n\nرابط الاختبار: '+quizLink;
  resultBox.innerHTML='<h3>🎉 مبروك! انتهيت من الاختبار</h3>'+
  '<div>الطالب: <strong>'+escapeHtml(nameInput.value.trim())+'</strong></div>'+
  '<div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div>'+
@@ -219,12 +220,12 @@ function showResult(){
  '<div class="prize-card">🎁 مكافأتك هذه المرة<br>'+escapeHtml(lastPrize)+'</div>'+
  '<button type="button" class="result-share" id="resultShare">شارك نتيجتك ومكافأتك على تليجرام</button>';
  resultBox.className='result-box show';
- document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message),'_blank','noopener'));
+ document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(quizLink)+'&text='+encodeURIComponent(message),'_blank','noopener'));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 nextBtn.addEventListener('click',()=>{if(!answered)return;if(questionIndex<9){questionIndex++;renderQuestion();return;}showResult();});
 document.getElementById('quizClose').addEventListener('click',()=>{stopTimer();modal.classList.remove('open');});
-modal.addEventListener('click',e=>{if(e.target===modal){stopTimer();modal.classList.remove('open');}});
+modal.addEventListener('click',e=>{if(e.target===modal){e.preventDefault();e.stopPropagation();}});
 const rewardModal=document.getElementById('rewardModal');
 document.getElementById('rewardBtn').addEventListener('click',()=>{
  document.getElementById('rewardList').innerHTML=prizes.map(group=>'<section class="reward-group"><h3>'+group[0]+'</h3>'+group[1].map(p=>'<div class="reward-item"><strong>•</strong>'+escapeHtml(p)+'</div>').join('')+'</section>').join('');
