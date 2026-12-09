@@ -137,7 +137,7 @@ function drawLessons(){
   const card=document.createElement('article');card.className='lesson '+(unlocked(i)?'unlocked':'locked');
   card.innerHTML='<div class="num">'+(i+1)+'</div><div class="lesson-name"></div><span class="lock"></span>';
   card.querySelector('.lesson-name').textContent=lesson.title;
-  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
+  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس';
   if(unlocked(i))card.addEventListener('click',()=>openQuiz(i));
   path.appendChild(card);
  });
@@ -158,7 +158,7 @@ function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).pa
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
 function openQuiz(i){
  if(!nameInput.value.trim()){showToast('اكتب اسم الطالب أولا لفتح الاختبار.');nameInput.focus();return;}
- if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+ if(!unlocked(i)){showToast('أكمل الاختبار لفتح هذا الدرس.');return;}
  activeLesson=i;questionIndex=0;answered=false;earned=0;correctCount=0;elapsed=0;quizStart=Date.now();correctPositions=makeCorrectPositions();
  resultBox.className='result-box';resultBox.innerHTML='';modal.classList.add('open');
  document.getElementById('quizTitle').textContent=lessons[i].title;
