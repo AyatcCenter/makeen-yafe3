@@ -189,10 +189,10 @@ function drawLessons(){
  path.innerHTML='';
  lessons.forEach((lesson,i)=>{
   const card=document.createElement('button');card.type='button';card.className='lesson '+(unlocked(i)?'unlocked':'locked');
-  card.dataset.lessonIndex=String(i);card.setAttribute('aria-label',(unlocked(i)?'افتح اختبار ':'مغلق، أكمل الدرس السابق: ')+lesson.title);
+  card.dataset.lessonIndex=String(i);card.setAttribute('aria-label',(unlocked(i)?'افتح اختبار ':'مغلق، أكمل الدرس: ')+lesson.title);
   card.innerHTML='<div class="num">'+(i+1)+'</div><div class="lesson-name"></div><span class="lock"></span>';
   card.querySelector('.lesson-name').textContent=lesson.title;
-  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
+  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس';
   card.disabled=!unlocked(i);
   if(unlocked(i)){
    card.removeAttribute('disabled');
@@ -223,7 +223,7 @@ drawLessons();updateProgress();
 function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
 function openQuiz(i){
- if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+ if(!unlocked(i)){showToast('أكمل الاختبار لفتح هذا الدرس.');return;}
  activeLesson=i;questionIndex=0;answered=false;earned=0;correctCount=0;elapsed=0;quizStart=Date.now();correctPositions=makeCorrectPositions();
  resultBox.className='result-box';resultBox.innerHTML='';modal.classList.add('open');
  document.getElementById('quizTitle').textContent=lessons[i].title;
@@ -235,7 +235,7 @@ window.launchLessonQuiz=function(index){
  try{
   const i=Number(index);
   if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
-  if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+  if(!unlocked(i)){showToast('أكمل الاختبار لفتح هذا الدرس.');return;}
   openQuiz(i);
  }catch(err){
   console.error('Lesson quiz error',err);
