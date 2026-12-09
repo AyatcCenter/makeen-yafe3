@@ -228,10 +228,10 @@ function drawLessons(){
  path.innerHTML='';
  lessons.forEach((lesson,i)=>{
   const card=document.createElement('button');card.type='button';card.className='lesson '+(unlocked(i)?'unlocked':'locked');
-  card.dataset.lessonIndex=String(i);card.setAttribute('aria-label',(unlocked(i)?'افتح اختبار ':'مغلق، أكمل الدرس السابق: ')+lesson.title);
+  card.dataset.lessonIndex=String(i);card.setAttribute('aria-label',(unlocked(i)?'افتح اختبار ':'مغلق، أكمل الدرس: ')+lesson.title);
   card.innerHTML='<div class="num">'+(i+1)+'</div><div class="lesson-name"></div><span class="lock"></span>';
   card.querySelector('.lesson-name').textContent=lesson.title;
-  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس السابق';
+  card.querySelector('.lock').textContent=passed.has(lesson.no)?'✓ اجتزت الاختبار':unlocked(i)?'ابدأ الاختبار ←':'🔒 أكمل الدرس';
   card.disabled=!unlocked(i);
   if(unlocked(i)){
    card.removeAttribute('disabled');
@@ -262,7 +262,7 @@ drawLessons();updateProgress();
 function formatTime(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
 function openQuiz(i){
- if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+ if(!unlocked(i)){showToast('أكمل الاختبار لفتح هذا الدرس.');return;}
  activeLesson=i;questionIndex=0;answered=false;earned=0;correctCount=0;elapsed=0;correctPositions=makeCorrectPositions();
  resultBox.className='result-box';resultBox.innerHTML='';modal.classList.add('open');
  document.getElementById('quizTitle').textContent=lessons[i].title;
@@ -275,7 +275,7 @@ window.launchLessonQuiz=function(index){
   if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
   let savedName=getSavedStudentName();
   if(!savedName&&!nameInput.value.trim()){nameInput.focus();showToast('اكتب اسم الطالب قبل بدء أول اختبار فقط.');return;}
-  if(!unlocked(i)){showToast('أكمل الاختبار السابق أولا لفتح هذا الدرس.');return;}
+  if(!unlocked(i)){showToast('أكمل الاختبار لفتح هذا الدرس.');return;}
   if(!savedName){
    savedName=nameInput.value.trim();
    localStorage.setItem('makeen_momayez_student_name',savedName);
@@ -330,8 +330,13 @@ function chooseAnswer(index){
 function showResult(){
  stopTimer();area.innerHTML='';feedback.className='feedback';nextBtn.hidden=true;
  if(correctCount<5){
-  resultBox.innerHTML='<h3>انتهى الاختبار 🌱</h3><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>إجاباتك الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>نقاط هذه المحاولة: <strong>'+earned+'</strong></div><div>مجموع نقاطك: <strong>'+getTotalPoints()+' نقطة</strong></div><p>لم تصل بعد إلى درجة الاجتياز. يمكنك مراجعة الدرس والاستفادة مما تعلمته.</p><button type="button" class="result-share" id="closeResult">إنهاء</button>';
-  resultBox.className='result-box show';document.getElementById('closeResult').addEventListener('click',()=>modal.classList.remove('open'));return;
+  const quizLink='https://ayatccenter.github.io/makeen-yafe3/momayez-fasl4/';
+  const studentName=nameInput.value.trim()||'طالب مكين';
+  const message='محاولتي في رواق مكين - مميز الفصل الرابع 🌱\nاسم الطالب: '+studentName+'\nالدرس: '+lessons[activeLesson].title+'\nالإجابات الصحيحة: '+correctCount+' من 10\nالوقت المستغرق: '+formatTime(elapsed)+'\n\nرابط الاختبار: '+quizLink;
+  resultBox.innerHTML='<h3>انتهى الاختبار 🌱</h3><div>الطالب: <strong>'+escapeHtml(studentName)+'</strong></div><div>الدرس: <strong>'+escapeHtml(lessons[activeLesson].title)+'</strong></div><div>إجاباتك الصحيحة: <strong>'+correctCount+' من 10</strong></div><div>الوقت المستغرق: <strong>'+formatTime(elapsed)+'</strong></div><div>نقاط هذه المحاولة: <strong>'+earned+'</strong></div><div>مجموع نقاطك: <strong>'+getTotalPoints()+' نقطة</strong></div><p>لم تصل بعد إلى درجة الاجتياز. يمكنك مراجعة الدرس والاستفادة مما تعلمته.</p><button type="button" class="result-share" id="resultShare">شارك محاولتك على تليجرام</button><button type="button" class="result-share" id="closeResult">إنهاء</button>';
+  resultBox.className='result-box show';
+  document.getElementById('resultShare').addEventListener('click',()=>window.open('https://t.me/share/url?url='+encodeURIComponent(quizLink)+'&text='+encodeURIComponent(message),'_blank','noopener'));
+  document.getElementById('closeResult').addEventListener('click',()=>modal.classList.remove('open'));return;
  }
  passed.add(lessons[activeLesson].no);localStorage.setItem('makeen_momayez_f4_passed',JSON.stringify([...passed]));
  const total=getTotalPoints()+earned;localStorage.setItem('makeen_momayez_f4_points',String(total));
